@@ -13,8 +13,9 @@ PROJECTS = [
          tag="Handheld Freedom. Hardware Unlocked.",
          what="A clean, ground-up Ubuntu 24.04 LTS build for Allwinner H700 handhelds (Anbernic RG-series). "
               "Nothing from the stock firmware.",
-         status="Early. Bench 6 on a real RG34XX SP passed all 5 rows (2026-12-10). Build it yourself; no download yet.",
-         bench="Bench 6 · 5/5", licence="GPL-2.0",
+         status="Early. Bench 6 (2026-12-10) passed all 5 rows. Bench 7 (same day): Bluetooth comes up at boot on about half of boots (4 of 8). "
+                "Next: bench 8, planned, no date. No download yet; you build the image yourself.",
+         bench="Latest: bench 7", licence="GPL-2.0",
          links=[("Website", SITE + "ReduxOS-Allwinner-H700/"), ("Source", GH + "ReduxOS-Allwinner-H700")],
          alt="ReduxOS crowned-gear logo between ten project highlights"),
     dict(key="poseidon", name="Poseidon ADV", kind="RF security lab", accent="#2FD4C4",
