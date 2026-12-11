@@ -6,3 +6,7 @@ Landing page for the wilcox101-maker projects, served at https://wilcox101-maker
 `python3 tools/build.py /tmp/out`, and copy `workbench.html` over `index.html`. Card images in `assets/` are each
 project's social preview, resized to 960 px WebP with metadata stripped. Status lines state only bench-checked facts,
 each taken from that project's README or site.
+
+Search: `robots.txt` (host-wide, so it covers every project site) lists the sitemaps of this site, Poseidon ADV and
+ReduxOS. `455d50231310b57956e776ed073bcec3.txt` is the public IndexNow key for the whole host: keep it, and use it
+to ping `https://api.indexnow.org/indexnow` after a site changes.
