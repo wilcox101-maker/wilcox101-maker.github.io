@@ -1,0 +1,50 @@
+# Rebuild index.html from each project's docs/bench.json, so a bench update in a project repo
+# reaches benchtested.dev without hand edits. Commits only when the page actually changes.
+name: Sync bench status
+
+on:
+  schedule:
+    - cron: "23 * * * *"        # hourly
+  workflow_dispatch:             # "Run workflow" button in the Actions tab
+  repository_dispatch:
+    types: [bench-updated]       # optional instant trigger from a project repo
+  push:
+    branches: [main]
+    paths: ["tools/build.py", ".github/workflows/sync.yml"]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sync-bench
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build from each project's bench.json
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          python3 tools/build.py "$RUNNER_TEMP/out"
+          cp "$RUNNER_TEMP/out/workbench.html" index.html
+      - name: Commit if the page changed
+        id: commit
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "No status change."; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Sync bench status from project repos"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Ask Pages to rebuild
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # A push made with the Actions token may not start a Pages build by itself.
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "Pages build request failed; the next push rebuilds it."
