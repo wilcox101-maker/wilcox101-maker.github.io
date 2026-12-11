@@ -6,7 +6,7 @@ Every claim names its source (README or site of that repo, as of 2026-12-10). Sy
 import html, pathlib, sys
 
 GH = "https://github.com/wilcox101-maker/"
-SITE = "https://wilcox101-maker.github.io/"
+SITE = "https://benchtested.dev/"
 
 PROJECTS = [
     dict(key="reduxos", name="ReduxOS", kind="Handheld OS", accent="#FE732D",

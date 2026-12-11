@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wilcox101-maker.github.io/sitemap.xml
-Sitemap: https://wilcox101-maker.github.io/poseidon_adv/sitemap.xml
-Sitemap: https://wilcox101-maker.github.io/ReduxOS-Allwinner-H700/sitemap.xml
+Sitemap: https://benchtested.dev/sitemap.xml
+Sitemap: https://benchtested.dev/poseidon_adv/sitemap.xml
+Sitemap: https://benchtested.dev/ReduxOS-Allwinner-H700/sitemap.xml
