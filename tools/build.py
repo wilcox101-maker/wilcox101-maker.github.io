@@ -69,6 +69,7 @@ def head(title_suffix, css):
 <meta property="og:description" content="{e(LEDE)}">
 <meta property="og:url" content="{SITE}">
 <link rel="canonical" href="{SITE}">
+<meta name="google-site-verification" content="qosCeugs6FtoZ6BKRXWG4BccyGIb90IAUy0FwVgG2i8">
 <meta name="color-scheme" content="dark light">
 <style>{css}</style></head>"""
 
