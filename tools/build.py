@@ -1,24 +1,28 @@
 #!/usr/bin/env python3
 """Build the wilcox101-maker.github.io hub page in three styles from one data list.
 
-Every claim names its source (README or site of that repo, as of 2026-12-10). System fonts only.
+Status lines and badges come from each project's docs/bench.json (schema "benchtested/1") on its default
+branch, fetched at build time; the values below are only the fallback when a repo has no such file or the
+fetch fails (--offline skips the fetch). The Action .github/workflows/sync.yml rebuilds index.html on a
+schedule, so a bench update in a project repo reaches this page without hand edits. System fonts only.
 """
-import html, pathlib, sys
+import html, json, pathlib, sys, urllib.request
 
 GH = "https://github.com/wilcox101-maker/"
 SITE = "https://benchtested.dev/"
 
 PROJECTS = [
-    dict(key="reduxos", name="ReduxOS", kind="Handheld OS", accent="#FE732D",
+    dict(key="reduxos", repo="ReduxOS-Allwinner-H700", name="ReduxOS", kind="Handheld OS", accent="#FE732D",
          tag="Handheld Freedom. Hardware Unlocked.",
          what="A clean, ground-up Ubuntu 24.04 LTS build for Allwinner H700 handhelds (Anbernic RG-series). "
               "Nothing from the stock firmware.",
-         status="Early. Bench 6 (2026-12-10) passed all 5 rows. Bench 7 (same day): Bluetooth comes up at boot on about half of boots (4 of 8). "
-                "Next: bench 8, planned, no date. No download yet; you build the image yourself.",
-         bench="Latest: bench 7", licence="GPL-2.0",
+         status="Early. Bench 6 (2026-12-10) passed all 5 rows. Bench 8 (2026-12-11): Bluetooth comes up on every warm reboot "
+                "(14 of 14) but on no cold power-up (0 of 5) unless the boot-time retry re-opens it, which worked first try every time. "
+                "Next: Bench 9, planned, no date: two candidate fixes for Bluetooth on a cold start. No download yet; you build the image yourself.",
+         bench="Bench 8 · BT warm 14/14", licence="GPL-2.0",
          links=[("Website", SITE + "ReduxOS-Allwinner-H700/"), ("Source", GH + "ReduxOS-Allwinner-H700")],
          alt="ReduxOS crowned-gear logo between ten project highlights"),
-    dict(key="poseidon", name="Poseidon ADV", kind="RF security lab", accent="#2FD4C4",
+    dict(key="poseidon", repo="poseidon_adv", name="Poseidon ADV", kind="RF security lab", accent="#2FD4C4",
          tag="Sharks swim, but Poseidon rules the (RF) waves.",
          what="A keyboard-first RF and embedded-security lab for the M5Stack Cardputer ADV, with TRIDENT and "
               "GODZILLA nodes reporting to the hub. For authorised use on hardware you own.",
@@ -27,7 +31,7 @@ PROJECTS = [
          links=[("Website", SITE + "poseidon_adv/"), ("Wiki", SITE + "poseidon_adv/wiki/"),
                 ("Source", GH + "poseidon_adv")],
          alt="Poseidon ADV banner: sonar scope over a deep-sea panel"),
-    dict(key="obdii", name="OBD-II Scan Tool", kind="Vehicle diagnostics", accent="#FFB020",
+    dict(key="obdii", repo="Open-Source-OBDII-Scan-Tool", name="OBD-II Scan Tool", kind="Vehicle diagnostics", accent="#FFB020",
          tag="Scan. Diagnose. Repair.",
          what="A Windows app for Ford vehicles on OBDLink EX and MX+ adapters. Read-only at every start; "
               "every write is gated behind write mode, a battery check and a typed phrase.",
@@ -36,7 +40,7 @@ PROJECTS = [
          links=[("Download", GH + "Open-Source-OBDII-Scan-Tool#download-and-run"),
                 ("Source", GH + "Open-Source-OBDII-Scan-Tool")],
          alt="OBD-II Scan Tool banner: an instrument cluster at key-on"),
-    dict(key="lightbar", name="LED light bar", kind="Show-car mod", accent="#FF3B30",
+    dict(key="lightbar", repo="KITT-LED-Strip-Car-Mod", name="LED light bar", kind="Show-car mod", accent="#FF3B30",
          tag="A Knight Rider style scanner for show cars.",
          what="An addressable LED strip that sweeps end to end with a fading tail, and a phone web UI. "
               "It is designed to mirror the car's own turn and brake signals, never to drive the car's lighting.",
@@ -56,6 +60,40 @@ FOOT = ("All projects are free and open source. Security tools are for authorise
         "no affiliation.")
 
 e = html.escape
+
+RAW = "https://raw.githubusercontent.com/wilcox101-maker/{repo}/HEAD/docs/bench.json"
+
+
+def clean(v, limit):
+    """One line of plain text, or None."""
+    if not isinstance(v, str):
+        return None
+    v = " ".join(v.split())
+    return v[:limit] if v else None
+
+
+def apply_bench(p, data):
+    """Copy status/next/chip from a project's bench.json over the fallback values."""
+    if not isinstance(data, dict) or data.get("schema") != "benchtested/1":
+        return False
+    status, nxt, chip = clean(data.get("status"), 400), clean(data.get("next"), 240), clean(data.get("chip"), 40)
+    if not status:
+        return False
+    p["status"] = status + (f" Next: {nxt}" if nxt else "")
+    if chip:
+        p["bench"] = chip
+    return True
+
+
+def fetch_bench():
+    for p in PROJECTS:
+        url = RAW.format(repo=p["repo"])
+        try:
+            with urllib.request.urlopen(url, timeout=20) as r:
+                ok = apply_bench(p, json.load(r))
+            print(("bench.json  " if ok else "bad schema  ") + url, file=sys.stderr)
+        except Exception as x:  # no file yet, or offline: keep the fallback line
+            print(f"fallback    {url} ({x})", file=sys.stderr)
 
 
 def head(title_suffix, css):
@@ -246,7 +284,10 @@ def variant_c():
 
 
 if __name__ == "__main__":
-    out = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if "--offline" not in sys.argv:
+        fetch_bench()
+    out = pathlib.Path(args[0] if args else ".")
     for name, fn in (("workbench", variant_a), ("benchlog", variant_b), ("signal", variant_c)):
         (out / f"{name}.html").write_text(fn(), encoding="utf-8")
         print("wrote", out / f"{name}.html")
