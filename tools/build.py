@@ -51,12 +51,12 @@ PROJECTS = [
          alt="LED light bar banner: a red scanner sweeping across a dark bar"),
     dict(key="cardui", repo="Cardputer-ADV-CardUI", name="CardUI Launcher", kind="Cardputer ADV launcher", accent="#4C8DFF",
          tag="A phone-style home screen for Launcher.",
-         what="A new front end for the open-source Launcher (bmorcelli, MIT) on the M5Stack Cardputer ADV: "
-              "a boot chooser, a 4×2 icon home screen and a WiFi list. Every function behind the icons is Launcher's own code.",
+         what="INLEI12138's front end for the open-source Launcher (bmorcelli, MIT) on the M5Stack Cardputer ADV: "
+              "a boot chooser, a 4×2 icon home screen and a WiFi list. This fork translates it to English.",
          status="v2.4: a merged firmware image is in the repo. No bench results are recorded yet.",
          bench="Bench: not logged yet", licence="MIT",
          links=[("How to flash", GH + "Cardputer-ADV-CardUI#flashing"), ("Source", GH + "Cardputer-ADV-CardUI")],
-         alt="CardUI Launcher cover: the Cardputer ADV home screen with icon tiles"),
+         alt="CardUI Launcher cover (art by INLEI12138): the Cardputer ADV home screen with icon tiles"),
 ]
 ALSO = [("Baremetal Lab", "Browser generator for a dual-NIC home-lab docker-compose.", SITE + "baremetal-lab/")]
 
