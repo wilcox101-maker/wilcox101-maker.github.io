@@ -34,7 +34,7 @@ PROJECTS = [
     dict(key="obdii", repo="Open-Source-OBDII-Scan-Tool", name="OBD-II Scan Tool", kind="Vehicle diagnostics", accent="#FFB020",
          tag="Scan. Diagnose. Repair.",
          what="A Windows app for Ford vehicles on OBDLink EX and MX+ adapters. Read-only at every start; "
-              "every write is gated behind write mode, a battery check and a typed phrase.",
+              "every write needs write mode and a confirmation, and As-Built, routine starts, dashboard write cards and flashing also need a typed phrase and a battery check.",
          status="v0.23.20 on Windows 10 and 11. The README marks how far each feature has been checked.",
          bench="Windows-tested", licence="GPL-3.0",
          links=[("Download", GH + "Open-Source-OBDII-Scan-Tool#download-and-run"),
