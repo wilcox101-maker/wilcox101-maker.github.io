@@ -1,0 +1,22 @@
+{
+  "_note": "Ship's-log entries for https://benchtested.dev/log/ and its RSS feed. Hand-written, one per release, in the ship's-log voice (Brand-Studio copy/DRAFT-poseidon-ships-log-voice.md). 'charted' lists only bench-verified items, each with its source. Newest first. An entry with \"publish\": false is left out of the site and the feed.",
+  "entries": [
+    {
+      "id": "poseidon-v0.9.3",
+      "publish": true,
+      "date": "2026-12-04",
+      "project": "Poseidon ADV",
+      "repo": "poseidon_adv",
+      "title": "Log entry v0.9.3",
+      "opener": "Fair winds. The Cardputer, a TRIDENT pod and GODZILLA answered the same roll call.",
+      "charted": [
+        {"text": "GODZILLA detection node on the 2.8″ ES3C28P board.", "source": "v0.9.3 release notes", "url": "https://github.com/wilcox101-maker/poseidon_adv/releases/tag/v0.9.3"},
+        {"text": "ESP-NOW wire protocol v5 between the Cardputer and the C5 TRIDENT node: version check, link (GODZILLA joined as a peer) and 1024-byte frames.", "source": "POS-AUDIT-127, checks A–C", "url": "https://github.com/wilcox101-maker/poseidon_adv/blob/master/docs/POS-AUDIT-LOG.md"}
+      ],
+      "hull": [],
+      "next": [],
+      "link": "https://github.com/wilcox101-maker/poseidon_adv/releases/tag/v0.9.3",
+      "footer": "Authorised use on your own equipment only; check your local radio rules. MIT · fork of Evil0ctopus's Poseidon."
+    }
+  ]
+}

@@ -10,6 +10,7 @@
 <link rel="canonical" href="https://benchtested.dev/">
 <meta name="google-site-verification" content="qosCeugs6FtoZ6BKRXWG4BccyGIb90IAUy0FwVgG2i8">
 <meta name="color-scheme" content="dark light">
+<link rel="alternate" type="application/rss+xml" title="benchtested.dev log" href="/log/feed.xml">
 <style>
 :root{--ink:#0E1013;--ink2:#15181D;--rule:#242830;--paper:#ECEEF0;--muted:#9AA1AB;
 --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;
@@ -43,8 +44,13 @@ a:focus-visible{outline:2px solid var(--a,#2FD4C4);outline-offset:3px}
 .also ul{margin:0;padding:0;list-style:none}.also a{color:var(--paper);font-weight:600}
 footer{border-top:1px solid var(--rule);padding:28px 0 48px;color:var(--muted);font-size:.85rem}
 footer a{color:var(--paper)}
-</style></head><body>
-<header><div class="wrap"><div class="mark">wilcox101-maker</div><h1>Built in the open. <span>Tested on the bench.</span></h1>
+.topnav{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 28px}.topnav a{text-decoration:none;font-size:.92rem;padding:6px 10px;border-radius:8px;color:var(--muted);border:1px solid var(--rule)}
+.topnav a:hover{color:var(--paper);border-color:#2FD4C4}.topnav a[aria-current]{display:none}
+.follow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:8px 0 36px}
+.follow a{display:block;text-decoration:none;background:var(--ink2);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
+.follow a:hover{border-color:#2FD4C4}.follow b{display:block;font-size:1rem}.follow span{color:var(--muted);font-size:.9rem}
+</style><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aac9d596fd1e4379b23c431409d7771a"}'></script></head><body>
+<header><div class="wrap"><nav class="topnav" aria-label="Site"><a href="/" aria-current="page">Projects</a><a href="/start/">Start here</a><a href="/dock/">Dock</a><a href="/downloads/">Downloads</a><a href="/log/">Log</a><a href="/contact/">Contact</a></nav><div class="mark">wilcox101-maker</div><h1>Built in the open. <span>Tested on the bench.</span></h1>
 <p class="lede">Open firmware, tools and hardware mods, built in the open. Each status line says only what has been checked on real hardware.</p></div></header>
 <main class="wrap"><section class="grid" aria-label="Projects"><article class="card" style="--a:#FE732D">
 <img src="assets/reduxos.webp" alt="ReduxOS crowned-gear logo between ten project highlights" width="960" height="480" loading="lazy">
@@ -67,6 +73,12 @@ footer a{color:var(--paper)}
 <div class="body"><div class="kind">Cardputer ADV launcher</div><h2>CardUI Launcher</h2><p class="tag">A phone-style home screen for Launcher.</p>
 <p class="what">INLEI12138&#x27;s front end for the open-source Launcher (bmorcelli, MIT) on the M5Stack Cardputer ADV: a boot chooser, a 4×2 icon home screen and a WiFi list. This fork translates it to English.</p><p class="status">v2.4: a merged firmware image is in the repo, built before the Launcher 3.1.0 sync. No bench results are recorded yet. Next: A first recorded bench pass on a Cardputer ADV.</p><div class="meta"><span class="chip b">Bench: not logged yet</span><span class="chip">MIT</span></div>
 <div class="acts"><a class="lnk" href="https://github.com/wilcox101-maker/Cardputer-ADV-CardUI#flashing">How to flash</a> <a class="lnk" href="https://github.com/wilcox101-maker/Cardputer-ADV-CardUI">Source</a></div></div></article></section>
-<section class="also"><h3>Also on GitHub</h3><ul><li><a href="https://benchtested.dev/baremetal-lab/">Baremetal Lab</a> <span>Browser generator for a dual-NIC home-lab docker-compose.</span></li></ul></section></main>
-<footer><div class="wrap"><p>All projects are free and open source. Security tools are for authorised use on equipment you own; check your local radio transmit law. M5Stack, Anbernic, Ford and OBDLink are named for compatibility only; no affiliation.</p><p><a href="https://github.com/wilcox101-maker">github.com/wilcox101-maker</a></p></div></footer>
+<section class="also"><h3>Also on GitHub</h3><ul><li><a href="https://benchtested.dev/baremetal-lab/">Baremetal Lab</a> <span>Browser generator for a dual-NIC home-lab docker-compose.</span></li></ul></section>
+<section class="follow" aria-label="Follow along">
+<a href="/start/"><b>Start here</b><span>What each project needs and how to check a download.</span></a>
+<a href="/log/"><b>Release log + RSS</b><span>Every release, and what passed on the bench.</span></a>
+<a href="/downloads/"><b>Downloads</b><span>Released files with SHA-256 checksums.</span></a>
+<a href="/contact/"><b>Say hello</b><span>Questions, ideas, or results from your own board.</span></a>
+</section></main>
+<footer><div class="wrap"><p>All projects are free and open source. Security tools are for authorised use on equipment you own; check your local radio transmit law. M5Stack, Anbernic, Ford and OBDLink are named for compatibility only; no affiliation.</p><p><a href="https://github.com/wilcox101-maker">github.com/wilcox101-maker</a> · <a href="/log/feed.xml">RSS</a> · <a href="/go/">Short links</a></p></div></footer>
 </body></html>

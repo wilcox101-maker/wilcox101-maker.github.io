@@ -8,6 +8,8 @@ schedule, so a bench update in a project repo reaches this page without hand edi
 """
 import html, json, pathlib, sys, urllib.request
 
+import pages  # the other benchtested.dev pages (Start here, Dock, Downloads, Log, Contact, short links)
+
 GH = "https://github.com/wilcox101-maker/"
 SITE = "https://benchtested.dev/"
 
@@ -117,7 +119,8 @@ def head(title_suffix, css):
 <link rel="canonical" href="{SITE}">
 <meta name="google-site-verification" content="qosCeugs6FtoZ6BKRXWG4BccyGIb90IAUy0FwVgG2i8">
 <meta name="color-scheme" content="dark light">
-<style>{css}</style></head>"""
+<link rel="alternate" type="application/rss+xml" title="benchtested.dev log" href="/log/feed.xml">
+<style>{css}</style>{pages.analytics()}</head>"""
 
 
 def links(p, cls="lnk"):
@@ -162,6 +165,11 @@ a:focus-visible{outline:2px solid var(--a,#2FD4C4);outline-offset:3px}
 .also ul{margin:0;padding:0;list-style:none}.also a{color:var(--paper);font-weight:600}
 footer{border-top:1px solid var(--rule);padding:28px 0 48px;color:var(--muted);font-size:.85rem}
 footer a{color:var(--paper)}
+.topnav{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 28px}.topnav a{text-decoration:none;font-size:.92rem;padding:6px 10px;border-radius:8px;color:var(--muted);border:1px solid var(--rule)}
+.topnav a:hover{color:var(--paper);border-color:#2FD4C4}.topnav a[aria-current]{display:none}
+.follow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:8px 0 36px}
+.follow a{display:block;text-decoration:none;background:var(--ink2);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
+.follow a:hover{border-color:#2FD4C4}.follow b{display:block;font-size:1rem}.follow span{color:var(--muted);font-size:.9rem}
 """
 
 
@@ -176,11 +184,17 @@ def variant_a():
 <p class="what">{e(p['what'])}</p><p class="status">{e(p['status'])}</p><div class="meta">{chips}</div>
 <div class="acts">{links(p)}</div></div></article>""")
     return head("", CSS_A) + f"""<body>
-<header><div class="wrap"><div class="mark">wilcox101-maker</div><h1>Built in the open. <span>Tested on the bench.</span></h1>
+<header><div class="wrap"><nav class="topnav" aria-label="Site">{pages.nav_html("/")}</nav><div class="mark">wilcox101-maker</div><h1>Built in the open. <span>Tested on the bench.</span></h1>
 <p class="lede">{e(LEDE)}</p></div></header>
 <main class="wrap"><section class="grid" aria-label="Projects">{''.join(cards)}</section>
-<section class="also"><h3>Also on GitHub</h3><ul>{also_html()}</ul></section></main>
-<footer><div class="wrap"><p>{e(FOOT)}</p><p><a href="https://github.com/wilcox101-maker">github.com/wilcox101-maker</a></p></div></footer>
+<section class="also"><h3>Also on GitHub</h3><ul>{also_html()}</ul></section>
+<section class="follow" aria-label="Follow along">
+<a href="/start/"><b>Start here</b><span>What each project needs and how to check a download.</span></a>
+<a href="/log/"><b>Release log + RSS</b><span>Every release, and what passed on the bench.</span></a>
+<a href="/downloads/"><b>Downloads</b><span>Released files with SHA-256 checksums.</span></a>
+<a href="/contact/"><b>Say hello</b><span>Questions, ideas, or results from your own board.</span></a>
+</section></main>
+<footer><div class="wrap"><p>{e(FOOT)}</p><p><a href="https://github.com/wilcox101-maker">github.com/wilcox101-maker</a> · <a href="/log/feed.xml">RSS</a> · <a href="/go/">Short links</a></p></div></footer>
 </body></html>"""
 
 
@@ -292,10 +306,24 @@ def variant_c():
 
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    # build.py OUT [--offline] [--site DIR]
+    #   OUT          home-page variants (workbench.html = index.html, benchlog.html, signal.html)
+    #   --site DIR   also write the other pages (tools/pages.py) and sitemap.xml into DIR, normally the repo root
+    argv = sys.argv[1:]
+    site = None
+    if "--site" in argv:
+        i = argv.index("--site"); site = argv[i + 1]; del argv[i:i + 2]
+    args = [a for a in argv if not a.startswith("--")]
     if "--offline" not in sys.argv:
         fetch_bench()
     out = pathlib.Path(args[0] if args else ".")
     for name, fn in (("workbench", variant_a), ("benchlog", variant_b), ("signal", variant_c)):
         (out / f"{name}.html").write_text(fn(), encoding="utf-8")
         print("wrote", out / f"{name}.html")
+    if site:
+        if "--offline" in sys.argv:
+            # offline: every page that needs the network is skipped; its committed copy stays
+            pages._get = lambda *a, **k: (_ for _ in ()).throw(pages.Missing("offline"))
+        pages.build(site, report=lambda m: print(m, file=sys.stderr))
+        (pathlib.Path(site) / "sitemap.xml").write_text(pages.sitemap(), encoding="utf-8")
+        print("wrote site pages into", site)

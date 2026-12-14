@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start here · benchtested.dev</title>
+<meta name="description" content="What you need for each wilcox101-maker project, first steps, and how to check a download.">
+<meta property="og:type" content="website"><meta property="og:title" content="Start here · benchtested.dev">
+<meta property="og:description" content="What you need for each wilcox101-maker project, first steps, and how to check a download."><meta property="og:url" content="https://benchtested.dev/start/">
+<link rel="canonical" href="https://benchtested.dev/start/">
+<link rel="alternate" type="application/rss+xml" title="benchtested.dev log" href="/log/feed.xml">
+<meta name="color-scheme" content="dark"><link rel="stylesheet" href="/assets/site.css"><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aac9d596fd1e4379b23c431409d7771a"}'></script>
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="/">wilcox101-maker</a><nav class="nav" aria-label="Site"><a href="/">Projects</a><a href="/start/" aria-current="page">Start here</a><a href="/dock/">Dock</a><a href="/downloads/">Downloads</a><a href="/log/">Log</a><a href="/contact/">Contact</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="kicker">Resources</div><h1>Start here</h1><p class="lede">What each project needs, where its first steps are, and how to check a file before you flash it.</p></div></section><main class="wrap">
+<h2>Pick a project</h2><div class="cards"><article class="card" style="--a:#2FD4C4"><h3>Poseidon ADV</h3><p class="muted"><b style="color:var(--paper)">You need:</b> M5Stack Cardputer ADV as the hub; optional ESP32-C5 TRIDENT and ESP32-S3 GODZILLA nodes.</p><p><a href="https://benchtested.dev/poseidon_adv/wiki/start.html">Getting started (wiki)</a> · <a href="https://benchtested.dev/poseidon_adv/wiki/boards.html">Boards and bench status</a> · <a href="https://github.com/wilcox101-maker/poseidon_adv/discussions">Questions: Discussions</a> · <a href="https://github.com/wilcox101-maker/poseidon_adv/issues">Report a bug</a></p></article><article class="card" style="--a:#FE732D"><h3>ReduxOS</h3><p class="muted"><b style="color:var(--paper)">You need:</b> An Allwinner H700 handheld. Tested so far on one Anbernic RG34XX-SP (board V2.0); other H700 models are targets, not yet tested.</p><p><a href="https://github.com/wilcox101-maker/ReduxOS-Allwinner-H700#supported-hardware-h700-family--validate-per-unit">Supported hardware</a> · <a href="https://github.com/wilcox101-maker/ReduxOS-Allwinner-H700#quick-start-build">Build it</a> · <a href="https://github.com/wilcox101-maker/ReduxOS-Allwinner-H700/issues">Report a bug</a></p></article><article class="card" style="--a:#FFB020"><h3>OBD-II Scan Tool</h3><p class="muted"><b style="color:var(--paper)">You need:</b> A Windows 10 or 11 x64 PC, an OBDLink EX or MX+ adapter, and a Ford vehicle.</p><p><a href="https://github.com/wilcox101-maker/Open-Source-OBDII-Scan-Tool#download-and-run">Download and run</a> · <a href="https://github.com/wilcox101-maker/Open-Source-OBDII-Scan-Tool#intended-use-and-safety">Intended use and safety</a> · <a href="https://github.com/wilcox101-maker/Open-Source-OBDII-Scan-Tool/issues">Report a bug</a></p></article><article class="card" style="--a:#FF3B30"><h3>LED light bar</h3><p class="muted"><b style="color:var(--paper)">You need:</b> Nothing yet: the web UI simulator runs in your browser. The planned build is an addressable LED strip and an ESP32 or Arduino class board.</p><p><a href="https://benchtested.dev/KITT-LED-Strip-Car-Mod/simulator/">Try the simulator</a> · <a href="https://github.com/wilcox101-maker/KITT-LED-Strip-Car-Mod#safety-and-the-law">Safety and the law</a></p></article><article class="card" style="--a:#4C8DFF"><h3>CardUI Launcher</h3><p class="muted"><b style="color:var(--paper)">You need:</b> An M5Stack Cardputer ADV.</p><p><a href="https://github.com/wilcox101-maker/Cardputer-ADV-CardUI#flashing">How to flash</a> · <a href="https://github.com/wilcox101-maker/Cardputer-ADV-CardUI#building">Build from source</a></p></article></div>
+<h2>No hardware yet?</h2>
+<p>Two things run in your browser: the <a href="https://benchtested.dev/KITT-LED-Strip-Car-Mod/simulator/">LED light bar simulator</a> and
+<a href="https://benchtested.dev/baremetal-lab/">Baremetal Lab</a>, a generator for a dual-NIC home-lab docker-compose file.</p>
+<h2>Flashing an ESP32 board for the first time</h2>
+<ul>
+<li>Browser flashing uses Web Serial, which desktop Chrome and Edge support. Firefox and Safari do not.</li>
+<li>Use a USB cable that carries data, not a charge-only one.</li>
+<li>If the board isn't found, hold BOOT, tap RESET, release BOOT, then connect again.</li>
+<li>From a terminal, Espressif's own <a href="https://docs.espressif.com/projects/esptool/en/latest/">esptool</a> does the same job.</li>
+</ul>
+<h2 id="check">Checking a download</h2>
+<p>Every file on the <a href="/downloads/">downloads page</a> lists its SHA-256. Compare it with what your computer computes:</p>
+<pre>Windows PowerShell:  Get-FileHash .\file.bin -Algorithm SHA256
+macOS:               shasum -a 256 file.bin
+Linux:               sha256sum file.bin</pre>
+<p>If the two differ, don't flash or run the file.</p>
+<h2>Stay in the loop</h2>
+<ul>
+<li>The <a href="/log/">log</a> lists every release, with an <a href="/log/feed.xml">RSS feed</a> for your reader.</li>
+<li>On GitHub, <b>Watch → Custom → Releases</b> on a repo emails you its releases.</li>
+<li>Questions about Poseidon ADV go to its <a href="https://github.com/wilcox101-maker/poseidon_adv/discussions">Discussions</a>; for anything else, <a href="/contact/">get in touch</a>.</li>
+</ul></main>
+<footer class="foot"><div class="wrap"><div class="links"><a href="/log/feed.xml">RSS</a><a href="/contact/">Contact</a>
+<a href="https://github.com/wilcox101-maker">GitHub</a><a href="/go/">Short links</a></div><p>All projects are free and open source. Security tools are for authorised use on equipment you own; check your local radio transmit law. Third-party product names are for compatibility only; no affiliation.</p></div></footer>
+</body></html>
