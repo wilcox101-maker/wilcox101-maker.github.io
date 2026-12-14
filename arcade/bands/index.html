@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="workbench"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Band Rush · Arcade · benchtested.dev</title>
+<meta name="description" content="Read resistor colour bands against the clock. 60-second rush or untimed practice with the chart.">
+<link rel="canonical" href="https://benchtested.dev/arcade/bands/">
+<meta property="og:title" content="Band Rush · benchtested.dev Arcade"><meta property="og:description" content="Read resistor colour bands against the clock.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="/assets/play/play.css"><script src="/assets/play/play.js"></script>
+<style>
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:720px;margin:14px auto 0}
+.choices button{font:700 1.25rem var(--term);padding:14px;border-radius:10px;border:1px solid var(--rule);background:var(--ink2);color:var(--paper);cursor:pointer;touch-action:manipulation}
+[data-skin=phosphor] .choices button,[data-skin=amber] .choices button{font-size:1.7rem}
+.choices button:hover{border-color:var(--a)}.choices button.ok{border-color:var(--ok);color:var(--ok)}.choices button.no{border-color:var(--bad);color:var(--bad)}
+.chart{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin-top:10px;font:.85rem var(--mono)}
+.chart span{display:flex;align-items:center;gap:8px}.chart i{width:18px;height:18px;border-radius:4px;border:1px solid var(--rule);display:inline-block}
+</style>
+</head><body data-page="/arcade/bands/">
+<header id="top"></header>
+<section class="hero"><div class="wrap"><div class="kicker">Arcade · Quick fire</div><h1>Band Rush</h1>
+<p class="lede">Read the resistor, pick its value. Sixty seconds; a right answer adds a point and streaks add a bonus. A wrong one costs two seconds. Five-band parts show up once you're on a roll.</p></div></section>
+<main class="wrap">
+<div class="row" style="justify-content:space-between;margin-bottom:12px">
+  <div class="hud"><span>Score <b id="score">0</b></span><span>Streak <b id="streak">0</b></span><span>Time <b id="time">60</b></span><span>Best <b id="best">–</b></span></div>
+  <div class="row"><button class="btn ghost" id="practice" type="button" aria-pressed="false">Practice (no clock)</button><button class="btn" id="go" type="button">Start rush</button></div>
+</div>
+<div class="stage"><canvas id="c" width="720" height="240" role="img" aria-label="Resistor"></canvas></div>
+<p class="sr" id="sr" aria-live="polite"></p>
+<div class="choices" id="choices"></div>
+<details style="margin-top:22px" id="chartbox"><summary>Colour chart</summary><div class="chart" id="chart"></div>
+<p class="muted">Bands read from the end without the gap. Four-band: digit, digit, multiplier, tolerance. Five-band: three digits, multiplier, tolerance. Gold multiplier ×0.1, silver ×0.01.</p></details>
+</main>
+<footer id="foot"></footer>
+<script src="bands.js"></script>
+</body></html>
