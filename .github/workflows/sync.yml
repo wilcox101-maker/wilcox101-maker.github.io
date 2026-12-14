@@ -37,7 +37,7 @@ jobs:
         id: commit
         run: |
           git add -A index.html sitemap.xml assets/site.css start dock downloads log contact go \
-            p w r o l c b d dl rss hi bench ask pinouts serial rigs resources
+            p w r o l c b d dl rss hi a ws bench ask pinouts serial rigs resources
           if git diff --cached --quiet; then
             echo "No change."; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
           fi

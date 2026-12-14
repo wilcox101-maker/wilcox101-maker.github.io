@@ -13,4 +13,12 @@
   <url><loc>https://benchtested.dev/serial/</loc></url>
   <url><loc>https://benchtested.dev/rigs/</loc></url>
   <url><loc>https://benchtested.dev/resources/</loc></url>
+  <url><loc>https://benchtested.dev/arcade/</loc></url>
+  <url><loc>https://benchtested.dev/arcade/trace/</loc></url>
+  <url><loc>https://benchtested.dev/arcade/ping/</loc></url>
+  <url><loc>https://benchtested.dev/arcade/bands/</loc></url>
+  <url><loc>https://benchtested.dev/arcade/term/</loc></url>
+  <url><loc>https://benchtested.dev/workshop/</loc></url>
+  <url><loc>https://benchtested.dev/workshop/ascii/</loc></url>
+  <url><loc>https://benchtested.dev/workshop/pixel/</loc></url>
 </urlset>

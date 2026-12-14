@@ -10,7 +10,8 @@
   if (!SKINS.some(function (s) { return s[0] === skin; })) skin = "workbench";
   root.setAttribute("data-skin", skin);
 
-  var NAV = [["Projects", "/"], ["Arcade", "/arcade/"], ["Workshop", "/workshop/"]];
+  var NAV = [["Projects", "/"], ["Start here", "/start/"], ["Dock", "/dock/"], ["Downloads", "/downloads/"], ["Log", "/log/"],
+    ["Bench", "/bench/"], ["Resources", "/resources/"], ["Arcade", "/arcade/"], ["Workshop", "/workshop/"], ["Contact", "/contact/"]];
 
   function build() {
     var page = document.body.getAttribute("data-page") || location.pathname;

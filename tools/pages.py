@@ -35,7 +35,8 @@ CONTACT_EMAIL = "hell0w0rld@benchtested.dev"
 CF_BEACON_TOKEN = "aac9d596fd1e4379b23c431409d7771a"
 
 NAV = [("Projects", "/"), ("Start here", "/start/"), ("Dock", "/dock/"), ("Downloads", "/downloads/"),
-       ("Log", "/log/"), ("Bench", "/bench/"), ("Resources", "/resources/"), ("Contact", "/contact/")]
+       ("Log", "/log/"), ("Bench", "/bench/"), ("Resources", "/resources/"),
+       ("Arcade", "/arcade/"), ("Workshop", "/workshop/"), ("Contact", "/contact/")]
 
 # Short links (benchtested.dev/<key>) for posts, slides and stickers. Keep keys short and never reuse one.
 SHORT = [
@@ -50,6 +51,8 @@ SHORT = [
     ("dl", SITE + "downloads/", "Downloads"),
     ("rss", SITE + "log/feed.xml", "Log RSS feed"),
     ("hi", SITE + "contact/", "Contact"),
+    ("a", SITE + "arcade/", "Arcade"),
+    ("ws", SITE + "workshop/", "Workshop"),
 ]
 
 # Repos whose GitHub releases go in the release ledger and the feed.
@@ -524,7 +527,9 @@ def build(root, log_style="workbench", report=print):
 
 
 SITEMAP_PATHS = ["", "start/", "dock/", "downloads/", "log/", "contact/", "go/",
-                 "bench/", "ask/", "pinouts/", "serial/", "rigs/", "resources/"]
+                 "bench/", "ask/", "pinouts/", "serial/", "rigs/", "resources/",
+                 "arcade/", "arcade/trace/", "arcade/ping/", "arcade/bands/", "arcade/term/",
+                 "workshop/", "workshop/ascii/", "workshop/pixel/"]
 
 
 def sitemap():
