@@ -28,11 +28,11 @@ DOCK_BENCH_PASSED = False
 DOCK_BENCH_SOURCE = ""
 # Contact form: Cloudflare Turnstile site key (public, not a secret) for a widget that allows benchtested.dev.
 # Empty = the form stays hidden and the page shows the email address instead.
-TURNSTILE_SITEKEY = ""
+TURNSTILE_SITEKEY = "0x4AAAAAAGulLsO-bNfexjUB"
 CONTACT_ENDPOINT = "https://benchtestlab.dev/api/contact"
 CONTACT_EMAIL = "hell0w0rld@benchtested.dev"
 # Cloudflare Web Analytics beacon token (public). Empty = no analytics script on any page.
-CF_BEACON_TOKEN = ""
+CF_BEACON_TOKEN = "aac9d596fd1e4379b23c431409d7771a"
 
 NAV = [("Projects", "/"), ("Start here", "/start/"), ("Dock", "/dock/"), ("Downloads", "/downloads/"),
        ("Log", "/log/"), ("Bench", "/bench/"), ("Resources", "/resources/"), ("Contact", "/contact/")]
