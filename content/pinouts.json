@@ -1,0 +1,48 @@
+{
+  "schema": "benchtested-pinouts/1",
+  "_note": "Printable pin cards for benchtested.dev/pinouts/. Only pins that a project repo states, with the file named. ev = bench (the function on this pin is in a recorded bench pass) or source (from firmware, device tree or the vendor's page, not measured by us). Guessed or inferred pins stay out. Change by PR.",
+  "boards": [
+    {
+      "id": "es3c28p", "name": "2.8in ESP32-S3 Display (ES3C28P)", "role": "GODZILLA node, Poseidon ADV",
+      "soc": "ESP32-S3 N16R8 (16 MB flash, 8 MB PSRAM)", "panel": "ILI9341V 240x320 IPS, SPI; FT6336G touch",
+      "repo": "poseidon_adv", "file": "godzilla_node/main/gz_board_es3c28p.h",
+      "vendor": "lcdwiki, 2.8inch ESP32-S3 Display (the header's own source)",
+      "bench": "Bench pass on 2026-12-05 (CHANGELOG.md): detection live, UI on the panel.",
+      "groups": [
+        {"name": "LCD (SPI)", "pins": [["CS", "GPIO10", "bench"], ["DC", "GPIO46", "bench"], ["SCK", "GPIO12", "bench"], ["MOSI", "GPIO11", "bench"], ["MISO", "GPIO13", "source"], ["Backlight (high = on)", "GPIO45", "bench"], ["Reset", "EN (no GPIO)", "source"]]},
+        {"name": "Touch (I2C, also the 4-pin header)", "pins": [["SDA", "GPIO16", "source"], ["SCL", "GPIO15", "source"], ["RST (low = reset)", "GPIO18", "source"], ["INT (low on touch)", "GPIO17", "source"]]},
+        {"name": "microSD (SDMMC 4-bit)", "pins": [["CLK", "GPIO38", "source"], ["CMD", "GPIO40", "source"], ["D0", "GPIO39", "source"], ["D1", "GPIO41", "source"], ["D2", "GPIO48", "source"], ["D3", "GPIO47", "source"]]},
+        {"name": "Audio (not driven by GODZILLA)", "pins": [["Amp enable (low = on)", "GPIO1", "source"], ["I2S MCLK", "GPIO4", "source"], ["I2S BCLK", "GPIO5", "source"], ["I2S DIN", "GPIO6", "source"], ["I2S LRCK", "GPIO7", "source"], ["I2S DOUT", "GPIO8", "source"]]},
+        {"name": "Other", "pins": [["Battery ADC (x2 divider)", "GPIO9", "source"], ["RGB LED", "GPIO42", "source"], ["BOOT key", "GPIO0", "source"]]}
+      ],
+      "notes": ["GPIO45 and GPIO46 are ESP32-S3 strapping pins: the board drives them to safe boot states, so leave them as assigned.", "Touch and codec I2C addresses are not listed by the vendor, so they are left off this card."]
+    },
+    {
+      "id": "cardputer-adv", "name": "M5Stack Cardputer ADV", "role": "Poseidon ADV hub",
+      "soc": "ESP32-S3", "panel": "240x135 display, TCA8418 I2C keyboard",
+      "repo": "poseidon_adv", "file": "src/sd_helper.h, src/main.cpp",
+      "vendor": "Keyboard pins: CardUI Launcher boards/m5stack-cardputer/CardputerADV.md (from bmorcelli/Launcher, MIT)",
+      "bench": "Hub in the POS-AUDIT-127 bench run on 2026-12-03 (docs/hardware-validation.md): driven from the keyboard, SD mounted.",
+      "groups": [
+        {"name": "Keyboard (TCA8418, I2C 0x34)", "pins": [["SDA", "GPIO8", "bench"], ["SCL", "GPIO9", "bench"], ["INT", "GPIO11", "source"]]},
+        {"name": "microSD (SPI)", "pins": [["SCK", "GPIO40", "bench"], ["MISO", "GPIO39", "bench"], ["MOSI", "GPIO14", "bench"], ["CS", "GPIO12", "bench"]]},
+        {"name": "Other", "pins": [["BOOT (hold, tap reset)", "GPIO0", "source"], ["Free for hats on the ADV", "G3-G7", "source"]]}
+      ],
+      "notes": ["The original Cardputer uses a GPIO matrix keyboard on G3-G7; on the ADV the I2C keyboard leaves them free.", "Hats share the SD card's SPI pins (SCK 40, MISO 39, MOSI 14)."]
+    },
+    {
+      "id": "rg34xxsp", "name": "RG34XX-SP (V2.0 board, Allwinner H700)", "role": "ReduxOS bench unit",
+      "soc": "Allwinner H700, 2 GiB LPDDR4", "panel": "Original panel, 720x480 at 60 Hz",
+      "repo": "ReduxOS-Allwinner-H700", "file": "docs/hardware/uarts.md, docs/status.md",
+      "vendor": "Allwinner H616 user manual, stock and mainline device trees (cited line by line in uarts.md)",
+      "bench": "UART0 carried the console log of every bench from bench 1 (docs/status.md).",
+      "groups": [
+        {"name": "UART0: debug console (ttyS0, 115200)", "pins": [["TX", "PH0", "bench"], ["RX", "PH1", "bench"]]},
+        {"name": "UART1: Bluetooth (RTL8821CS, PG bank in 1.8 V mode)", "pins": [["TX", "PG6", "source"], ["RX", "PG7", "source"], ["RTS", "PG8", "source"], ["CTS", "PG9", "source"]]},
+        {"name": "Bluetooth control", "pins": [["BT enable (BT_DIS#)", "PG19", "source"], ["BT wake", "PG17", "source"], ["Host wake", "PG16", "source"]]},
+        {"name": "Board strap", "pins": [["Panel ID (0 = original panel)", "PE6", "bench"]]}
+      ],
+      "notes": ["Retail units have bare debug pads. Their position and order are not in any primary source we have read, so they are not drawn here.", "UART1 runs at 1.8 V logic. Do not hang a 3.3 V adapter on it."]
+    }
+  ]
+}
