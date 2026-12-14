@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serial monitor · benchtested.dev</title>
+<meta name="description" content="A serial monitor in your browser for debugging your own builds.">
+<meta property="og:type" content="website"><meta property="og:title" content="Serial monitor · benchtested.dev">
+<meta property="og:description" content="A serial monitor in your browser for debugging your own builds."><meta property="og:url" content="https://benchtested.dev/serial/">
+<link rel="canonical" href="https://benchtested.dev/serial/">
+<link rel="alternate" type="application/rss+xml" title="benchtested.dev log" href="/log/feed.xml">
+<meta name="color-scheme" content="dark"><link rel="stylesheet" href="/assets/site.css">
+<style>
+.ev{font:600 .68rem var(--mono);padding:1px 6px;border-radius:999px;border:1px solid var(--rule);white-space:nowrap}
+.ev.bench{border-color:#2DB870;color:#2DB870}.ev.source{color:var(--muted)}
+.board{margin:26px 0;break-inside:avoid;page-break-inside:avoid}
+.board table td:nth-child(2){font-family:var(--mono);white-space:nowrap}
+.runs td:first-child{white-space:nowrap}
+.board table{table-layout:fixed}.board th:nth-child(1){width:52%}.board th:nth-child(3){width:20%}
+.board .meta{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 18px;font-size:.9rem;margin:6px 0 10px}
+.board .meta b{display:block;font:600 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.board h4{margin:14px 0 4px;font-size:.95rem}
+.board ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:.88rem}
+.tally{display:flex;gap:14px;flex-wrap:wrap;font:600 .85rem var(--mono)}
+.tally span{white-space:nowrap}.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.chart{position:relative;overflow-x:auto}.chart svg{display:block;min-width:640px}
+.tip{position:absolute;pointer-events:none;background:#090B0E;border:1px solid var(--rule);border-radius:8px;padding:8px 10px;
+font-size:.82rem;max-width:300px;display:none;z-index:2}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin:8px 0}
+#term{background:#090B0E;border:1px solid var(--rule);border-radius:10px;height:52vh;min-height:280px;overflow:auto;
+padding:10px 12px;font:.84rem/1.45 var(--mono);white-space:pre-wrap;word-break:break-all}
+#term .tx{color:var(--a)}#term .sys{color:var(--muted);font-style:italic}#term .ts{color:#6B7380}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.row select,.row input[type=text]{width:auto}.row input[type=text]{flex:1;min-width:200px;max-width:none}
+.row label{display:inline-flex;gap:6px;align-items:center;margin:0;font-weight:400}
+@media print{
+ body{background:#fff;color:#000;font-size:11pt}.top,.foot,.hero .lede,.noprint{display:none}
+ .hero{padding:0;border:0}.card{background:#fff;border:1px solid #999;border-top:3px solid #000;color:#000}
+ th{color:#333}td,th{border-color:#bbb}.ev.bench{color:#000;border-color:#000}.ev.source{color:#444}
+ .board{page-break-after:always}.board ul{color:#333}a{text-decoration:none}
+}
+</style><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aac9d596fd1e4379b23c431409d7771a"}'></script>
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="/">wilcox101-maker</a><nav class="nav" aria-label="Site"><a href="/">Projects</a><a href="/start/">Start here</a><a href="/dock/">Dock</a><a href="/downloads/">Downloads</a><a href="/log/">Log</a><a href="/bench/">Bench</a><a href="/resources/">Resources</a><a href="/contact/">Contact</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="kicker">Bench tool</div><h1>Serial monitor</h1><p class="lede">Plug in a board, pick the baud rate and read its log. Runs in Chrome or Edge on a desktop, with nothing to install.</p></div></section><main class="wrap">
+<div id="unsupported" class="card" hidden><h3>This browser has no Web Serial</h3><p>Use Chrome, Edge or Opera on a
+desktop computer. Firefox, Safari and phones do not offer it.</p></div>
+<div class="row">
+<label>Baud <select id="baud"><option>9600</option><option>19200</option><option>38400</option><option>57600</option><option>74880</option><option selected>115200</option><option>230400</option><option>460800</option><option>921600</option><option>1500000</option></select></label>
+<label>Line end <select id="eol"><option value="\n">LF</option><option value="\r\n" selected>CR LF</option><option value="\r">CR</option><option value="">None</option></select></label>
+<button class="btn" id="connect" type="button">Connect</button>
+<button class="btn ghost" id="reset" type="button" disabled title="Pulse RTS: a normal ESP32 reboot, not download mode">Reset board</button>
+<label><input type="checkbox" id="ts"> Timestamps</label>
+<label><input type="checkbox" id="hex"> Hex view</label>
+<label><input type="checkbox" id="scroll" checked> Auto-scroll</label>
+<button class="btn ghost" id="clear" type="button">Clear</button>
+<button class="btn ghost" id="save" type="button">Save log</button>
+</div>
+<div id="term" aria-live="off" tabindex="0"></div>
+<form class="row" id="send"><input type="text" id="line" autocomplete="off" placeholder="Type and press Enter to send" disabled>
+<label><input type="checkbox" id="sendhex"> Send hex</label><button class="btn" type="submit" id="sendbtn" disabled>Send</button></form>
+<p class="muted" id="state" role="status">Not connected.</p>
+<h2>Good to know</h2>
+<ul>
+<li>Everything stays in your browser. Nothing you read or type is sent anywhere; Save log writes a file on your computer.</li>
+<li>Boot logs: ESP32-family boot ROMs print at 115200 (the older ESP8266 uses 74880). <b>Reset board</b> pulses RTS for a normal reboot, so you can catch the first lines.</li>
+<li>No port in the list? Try another cable (many are charge-only) and check the USB driver for your adapter (CP210x, CH340, FTDI).</li>
+<li>Only connect boards you own. A serial console can change a device's settings.</li>
+</ul>
+<script src="/serial/serial.js" defer></script></main>
+<footer class="foot"><div class="wrap"><div class="links"><a href="/log/feed.xml">RSS</a><a href="/contact/">Contact</a>
+<a href="https://github.com/wilcox101-maker">GitHub</a><a href="/go/">Short links</a></div><p>All projects are free and open source. Security tools are for authorised use on equipment you own; check your local radio transmit law. Third-party product names are for compatibility only; no affiliation.</p></div></footer>
+</body></html>

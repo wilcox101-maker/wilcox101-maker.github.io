@@ -1,0 +1,38 @@
+{
+  "schema": "benchtested-history/1",
+  "_note": "Recorded bench runs for benchtested.dev/bench/. One row per bench session, copied from the project's own bench notes; every row names its source file. pass/fail = rows the source marks pass or fail; fix = an earlier failure the source says is now fixed on hardware (desk-only fixes don't count). null = the source gives no count (diagnosis runs). Add a run here by PR, or put a \"history\" array of the same rows in the project's docs/bench.json and it wins over this file.",
+  "projects": [
+    {"repo": "poseidon_adv", "name": "Poseidon ADV"},
+    {"repo": "ReduxOS-Allwinner-H700", "name": "ReduxOS"},
+    {"repo": "KITT-LED-Strip-Car-Mod", "name": "LED light bar"},
+    {"repo": "Open-Source-OBDII-Scan-Tool", "name": "OBD-II Scan Tool",
+     "none": "No dated bench runs recorded. The README's Tested platforms table lists Windows checks by version and one item verified on a real truck (TPMS DIDs 2813-2816)."},
+    {"repo": "Cardputer-ADV-CardUI", "name": "CardUI Launcher", "none": "No bench results recorded yet."}
+  ],
+  "runs": [
+    {"repo": "poseidon_adv", "date": "2026-11-04", "label": "v0.9.1 release checks (POS-AUDIT-120, 121)", "pass": 2, "fail": 0, "fix": 0,
+     "summary": "Two release checks on the Cardputer and C5, both pass. Backfilled, thin entries.", "source": "docs/POS-AUDIT-LOG.md"},
+    {"repo": "poseidon_adv", "date": "2026-11-05", "label": "v0.9.1 release checks (POS-AUDIT-125, 126)", "pass": 2, "fail": 0, "fix": 0,
+     "summary": "Includes the 5 GHz + 2.4 GHz scan through the TRIDENT C5 (POS-AUDIT-125), pass.", "source": "docs/POS-AUDIT-LOG.md"},
+    {"repo": "poseidon_adv", "date": "2026-12-03", "label": "ESP-NOW v5 gate (POS-AUDIT-127)", "pass": 3, "fail": 0, "fix": 0,
+     "summary": "Checks A-C pass on real boards: version 2 on both chips, live link, large frames. D not run yet; E partial.", "source": "docs/hardware-validation.md"},
+    {"repo": "poseidon_adv", "date": "2026-12-05", "label": "GODZILLA on the 2.8in ES3C28P", "pass": 2, "fail": 0, "fix": 2,
+     "summary": "Detection live and publishing to the Cardputer; installs from Launcher. Fixed on the bench: STATUS no longer reboots (PR #198), node stays on the hub through alerts (PR #205).", "source": "CHANGELOG.md"},
+    {"repo": "ReduxOS-Allwinner-H700", "date": "2026-11-30", "label": "Bench 2", "pass": 3, "fail": 0, "fix": 1,
+     "summary": "All three criteria pass. The bench 1 display-engine IOMMU faults are gone and the panel shows a picture.", "source": "docs/status.md"},
+    {"repo": "ReduxOS-Allwinner-H700", "date": "2026-12-01", "label": "Bench 3", "pass": 9, "fail": 1, "fix": 0,
+     "summary": "9 pass, 1 fail (right-stick X range); a display freeze was found.", "source": "docs/status.md"},
+    {"repo": "ReduxOS-Allwinner-H700", "date": "2026-12-08", "label": "Bench 4", "pass": 11, "fail": 3, "fix": 1,
+     "summary": "First card built by this repo. Most rows pass, 3 fail; bench 3's right-stick fault is fixed.", "source": "docs/bench4-readout-2026-12-08.md"},
+    {"repo": "ReduxOS-Allwinner-H700", "date": "2026-12-09", "label": "Bench 5", "pass": null, "fail": null, "fix": 2,
+     "summary": "Bench 4 fixes confirmed (suspend with Wi-Fi up, journal access); no display freeze in 90 minutes.", "source": "docs/status.md"},
+    {"repo": "ReduxOS-Allwinner-H700", "date": "2026-12-10", "label": "Bench 6", "pass": 5, "fail": 0, "fix": 0,
+     "summary": "All 5 rows pass, including a Bluetooth keyboard with Wi-Fi up and a 60-minute game session. Five issues open.", "source": "docs/status.md"},
+    {"repo": "ReduxOS-Allwinner-H700", "date": "2026-12-10", "label": "Bench 7 (diagnosis)", "pass": null, "fail": null, "fix": 1,
+     "summary": "The Bluetooth scan fix (#59) worked first try; Bluetooth at boot came up on 4 of 8 boots.", "source": "docs/status.md"},
+    {"repo": "ReduxOS-Allwinner-H700", "date": "2026-12-11", "label": "Bench 8 (diagnosis)", "pass": null, "fail": null, "fix": 1,
+     "summary": "Bluetooth up on 14 of 14 warm reboots, 0 of 5 cold power-ups; the boot-time retry (#64) rescued every cold boot it ran on.", "source": "docs/status.md"},
+    {"repo": "KITT-LED-Strip-Car-Mod", "date": "2026-10-15", "label": "Proof of concept", "pass": 3, "fail": 0, "fix": 0,
+     "summary": "Strip and driver lit, sweep firmware, web UI from a phone: 3 of 7 checks; the other 4 are still planned.", "source": "docs/bench/2026-10-15.md"}
+  ]
+}
