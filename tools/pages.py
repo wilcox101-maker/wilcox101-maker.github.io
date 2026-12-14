@@ -35,7 +35,7 @@ CONTACT_EMAIL = "hell0w0rld@benchtested.dev"
 CF_BEACON_TOKEN = "aac9d596fd1e4379b23c431409d7771a"
 
 NAV = [("Projects", "/"), ("Start here", "/start/"), ("Dock", "/dock/"), ("Downloads", "/downloads/"),
-       ("Log", "/log/"), ("Contact", "/contact/")]
+       ("Log", "/log/"), ("Bench", "/bench/"), ("Resources", "/resources/"), ("Contact", "/contact/")]
 
 # Short links (benchtested.dev/<key>) for posts, slides and stickers. Keep keys short and never reuse one.
 SHORT = [
@@ -519,9 +519,12 @@ def build(root, log_style="workbench", report=print):
         put("log/feed.xml", feed_xml(ents, led))
     except Missing as x:
         report(f"skipped log: {x}")
+    import resources  # bench board, Ask the bench, pin cards, serial monitor, rig files (tools/resources.py)
+    resources.build(put, report)
 
 
-SITEMAP_PATHS = ["", "start/", "dock/", "downloads/", "log/", "contact/", "go/"]
+SITEMAP_PATHS = ["", "start/", "dock/", "downloads/", "log/", "contact/", "go/",
+                 "bench/", "ask/", "pinouts/", "serial/", "rigs/", "resources/"]
 
 
 def sitemap():
