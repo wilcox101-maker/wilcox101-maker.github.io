@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="phosphor"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bench Terminal · Arcade · benchtested.dev</title>
+<meta name="description" content="A retro bench terminal with a fault-finding game: probe test points, find the broken part, fix it.">
+<link rel="canonical" href="https://benchtested.dev/arcade/term/">
+<meta property="og:title" content="Bench Terminal · benchtested.dev Arcade"><meta property="og:description" content="Probe the board, find the fault, fix it.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="/assets/play/play.css"><script src="/assets/play/play.js"></script>
+<style>
+.term{background:var(--ink3);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;height:min(64vh,560px);overflow:auto;
+font:1.05rem/1.35 var(--term);color:var(--paper);text-shadow:var(--glow);cursor:text}
+[data-skin=phosphor] .term,[data-skin=amber] .term{font-size:1.35rem;line-height:1.15}
+.term .l{white-space:pre-wrap;word-break:break-word}.term .a{color:var(--a)}.term .m{color:var(--muted)}.term .ok{color:var(--ok)}.term .bad{color:var(--bad)}
+.term form{display:flex;gap:.5ch}.term input{flex:1;background:transparent;border:0;color:inherit;font:inherit;text-shadow:inherit;outline:0;padding:0;caret-color:var(--a)}
+.keys{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+</style>
+</head><body data-page="/arcade/term/">
+<header id="top"></header>
+<section class="hero"><div class="wrap"><div class="kicker">Arcade · Terminal</div><h1>Bench Terminal</h1>
+<p class="lede">A pretend lab terminal. Type <code>help</code>, or <code>diag</code> to get a dead board: probe its test points, work out which part failed, and fix it in as few probes as you can.</p></div></section>
+<main class="wrap">
+<div class="term" id="term" role="log" aria-live="polite"><div id="out"></div>
+<form id="f" autocomplete="off"><span class="a" id="ps">guest@bench:~$</span><label class="sr" for="in">Command</label><input id="in" spellcheck="false" autocapitalize="off" enterkeyhint="send"></form></div>
+<div class="keys" aria-label="Quick commands"><button class="btn ghost" data-k="help">help</button><button class="btn ghost" data-k="diag">diag</button><button class="btn ghost" data-k="schem">schem</button><button class="btn ghost" data-k="probe ">probe…</button><button class="btn ghost" data-k="fix ">fix…</button><button class="btn ghost" data-k="clear">clear</button></div>
+<p class="muted" style="margin-top:12px">Everything here is make-believe and runs in your browser. <kbd>↑</kbd>/<kbd>↓</kbd> recall commands, <kbd>Tab</kbd> completes.</p>
+</main>
+<footer id="foot"></footer>
+<script src="term.js"></script>
+</body></html>

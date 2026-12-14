@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="workbench"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASCII Studio · Workshop · benchtested.dev</title>
+<meta name="description" content="Turn text into banner art or a picture into ASCII, block or Braille art. Runs in your browser; nothing is uploaded.">
+<link rel="canonical" href="https://benchtested.dev/workshop/ascii/">
+<meta property="og:title" content="ASCII Studio · benchtested.dev Workshop"><meta property="og:description" content="Text banners and image-to-ASCII, all in your browser.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="/assets/play/play.css"><script src="/assets/play/play.js"></script>
+<style>
+.grid2{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:18px;align-items:start}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.ctl label{margin-top:12px}.ctl select,.ctl input[type=text]{width:100%}
+.drop{border:2px dashed var(--rule);border-radius:12px;padding:18px;text-align:center;color:var(--muted);cursor:pointer}
+.drop.on{border-color:var(--a);color:var(--paper)}
+pre.out.color{line-height:1}
+.val{font:600 .8rem var(--mono);color:var(--muted);margin-left:6px}
+</style>
+</head><body data-page="/workshop/ascii/">
+<header id="top"></header>
+<section class="hero"><div class="wrap"><div class="kicker">Workshop · Text art</div><h1>ASCII Studio</h1>
+<p class="lede">Make a banner from text for a README, a serial boot log or a terminal greeting, or turn a picture into ASCII, block or Braille art. It all runs in your browser; nothing is uploaded.</p></div></section>
+<main class="wrap">
+<div class="tabs" role="tablist"><button class="btn" role="tab" aria-selected="true" aria-pressed="true" data-tab="text" type="button">Text banner</button><button class="btn ghost" role="tab" aria-selected="false" aria-pressed="false" data-tab="img" type="button">Image to ASCII</button></div>
+<div class="grid2">
+<div class="panel ctl">
+  <div data-pane="text">
+    <label for="txt">Text</label><input type="text" id="txt" value="BENCH" maxlength="60">
+    <label for="font">Font</label><select id="font">
+      <option value="px5">Bench 5×7 (built in, pure ASCII)</option>
+      <option value="Silkscreen">Silkscreen (OFL)</option>
+      <option value="Press Start 2P">Press Start 2P (OFL)</option>
+      <option value="VT323">VT323 (OFL)</option>
+      <option value="sans">System sans, bold</option></select>
+    <label for="tsize">Size <span class="val" id="tsizev"></span></label><input type="range" id="tsize" min="7" max="40" value="10">
+  </div>
+  <div data-pane="img" hidden>
+    <div class="drop" id="drop" tabindex="0" role="button">Drop, paste or <u>choose a picture</u><input type="file" id="file" accept="image/*" hidden></div>
+    <label for="cols">Width in characters <span class="val" id="colsv"></span></label><input type="range" id="cols" min="20" max="200" value="80">
+    <label for="contrast">Contrast <span class="val" id="contrastv"></span></label><input type="range" id="contrast" min="50" max="250" value="120">
+    <label><input type="checkbox" id="color"> Keep colour (HTML/PNG export)</label>
+  </div>
+  <label for="style">Characters</label><select id="style">
+    <option value="hash">#  hash (pure ASCII)</option><option value="ramp">ramp  .:-=+*#%@</option>
+    <option value="block">█ full block</option><option value="shade">░▒▓█ shade</option>
+    <option value="braille">⣿ Braille (fine detail)</option><option value="custom">custom character</option></select>
+  <div id="customRow" hidden><label for="custom">Character</label><input type="text" id="custom" value="$" maxlength="2" style="width:4em"></div>
+  <label><input type="checkbox" id="invert"> Invert (for light backgrounds)</label>
+  <div class="row" style="margin-top:14px">
+    <button class="btn" id="copy" type="button">Copy</button><button class="btn ghost" id="copymd" type="button">Copy as Markdown</button>
+    <button class="btn ghost" id="dltxt" type="button">.txt</button><button class="btn ghost" id="dlpng" type="button">.png</button><button class="btn ghost" id="dlhtml" type="button">.html</button>
+  </div>
+  <p class="muted" id="msg" aria-live="polite" style="font-size:.85rem;margin:.6em 0 0"></p>
+</div>
+<div><pre class="out" id="out" aria-label="Result"></pre><p class="muted" id="dims" style="font-size:.85rem"></p></div>
+</div>
+<p class="muted">Tip: Braille art looks best in fonts that draw Braille at full cell width. For a GitHub README, wrap the output in a <code>```text</code> block (Copy as Markdown does that).</p>
+</main>
+<footer id="foot"></footer>
+<script src="ascii.js"></script>
+</body></html>

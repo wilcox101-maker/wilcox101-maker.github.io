@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="workbench"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trace Fix · Arcade · benchtested.dev</title>
+<meta name="description" content="A circuit puzzle: rotate the board's traces until power reaches every LED. Daily board, three sizes, works on phones.">
+<link rel="canonical" href="https://benchtested.dev/arcade/trace/">
+<meta property="og:title" content="Trace Fix · benchtested.dev Arcade"><meta property="og:description" content="Rotate the traces until every LED lights.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="/assets/play/play.css"><script src="/assets/play/play.js"></script>
+</head><body data-page="/arcade/trace/">
+<header id="top"></header>
+<section class="hero"><div class="wrap"><div class="kicker">Arcade · Puzzle</div><h1>Trace Fix</h1>
+<p class="lede">Someone knocked the board. Tap a tile to turn it until the battery feeds every trace and every LED lights. Fewer turns is better.</p></div></section>
+<main class="wrap">
+<div class="row" style="justify-content:space-between;margin-bottom:12px">
+  <div class="hud"><span>Turns <b id="moves">0</b></span><span>Time <b id="time">0:00</b></span><span>Lit <b id="lit">0/0</b></span><span>Best <b id="best">–</b></span></div>
+  <div class="row">
+    <select id="size" aria-label="Board size"><option value="5">5 × 5</option><option value="6" selected>6 × 6</option><option value="8">8 × 8</option></select>
+    <button class="btn ghost" id="daily" type="button" aria-pressed="false">Daily board</button>
+    <button class="btn" id="new" type="button">New board</button>
+  </div>
+</div>
+<div class="stage"><canvas id="c" width="720" height="720" tabindex="0" aria-label="Circuit board puzzle. Arrow keys move the cursor, Space or Enter turns a tile."></canvas>
+<div class="overlay" id="win" hidden><h2>Board fixed</h2><p id="winmsg"></p><button class="btn" id="again" type="button">Next board</button></div></div>
+<p class="muted" style="margin-top:14px">Keyboard: arrow keys move, <kbd>Space</kbd> turns clockwise, <kbd>Shift</kbd>+<kbd>Space</kbd> turns back. Every board is generated so it can be solved; the daily board is the same for everyone today.</p>
+</main>
+<footer id="foot"></footer>
+<script src="trace.js"></script>
+</body></html>

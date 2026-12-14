@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="workbench"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Splash Pixel Editor · Workshop · benchtested.dev</title>
+<meta name="description" content="Draw device splash screens at real panel sizes (240×135 Cardputer ADV and more). Export PNG or an RGB565 C header.">
+<link rel="canonical" href="https://benchtested.dev/workshop/pixel/">
+<meta property="og:title" content="Splash Pixel Editor · benchtested.dev Workshop"><meta property="og:description" content="Pixel art at real panel sizes, with RGB565 export.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="/assets/play/play.css"><script src="/assets/play/play.js"></script>
+<style>
+.ed{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.ed{grid-template-columns:1fr}}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tools button{padding:8px 4px;font:600 .82rem var(--sans);border-radius:8px;border:1px solid var(--rule);background:var(--ink3);color:var(--paper);cursor:pointer;touch-action:manipulation}
+.tools button[aria-pressed=true]{background:var(--a);color:var(--ink);border-color:var(--a)}
+.pal{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:8px}
+.pal button{aspect-ratio:1;border-radius:5px;border:1px solid var(--rule);cursor:pointer;padding:0}
+.pal button[aria-pressed=true]{outline:2px solid var(--paper);outline-offset:1px}
+.view{overflow:auto;max-height:72vh;background:var(--ink3);border:1px solid var(--rule);border-radius:12px;padding:12px;touch-action:none}
+.view canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;cursor:crosshair;margin:0 auto;background:#000}
+.side label{margin-top:12px}.side select{width:100%}
+.status{font:.8rem var(--mono);color:var(--muted);margin-top:6px}
+.prev{image-rendering:pixelated;border:1px solid var(--rule);border-radius:6px;background:#000;max-width:100%}
+</style>
+</head><body data-page="/workshop/pixel/">
+<header id="top"></header>
+<section class="hero"><div class="wrap"><div class="kicker">Workshop · Device art</div><h1>Splash Pixel Editor</h1>
+<p class="lede">Draw a boot splash at the panel's real size, starting with the 240×135 Cardputer ADV screen. Export a PNG, or a C header of RGB565 pixels ready to draw from firmware. Your drawing is saved in this browser only.</p></div></section>
+<main class="wrap">
+<div class="ed">
+<div class="panel side">
+  <label for="panel">Panel</label><select id="panel">
+    <option value="240x135">240 × 135 · M5Stack Cardputer ADV</option>
+    <option value="320x240">320 × 240 · 2.8″ ILI9341 class</option>
+    <option value="135x240">135 × 240 · portrait 1.14″</option>
+    <option value="128x64">128 × 64 · mono OLED</option>
+    <option value="64x64">64 × 64 · icon</option>
+    <option value="32x32">32 × 32 · icon</option></select>
+  <label>Tool</label>
+  <div class="tools" role="group" aria-label="Tools">
+    <button type="button" data-tool="pen" aria-pressed="true" title="Pencil (P)">Pen</button><button type="button" data-tool="erase" title="Eraser (E)">Erase</button><button type="button" data-tool="fill" title="Fill (F)">Fill</button>
+    <button type="button" data-tool="line" title="Line (L)">Line</button><button type="button" data-tool="rect" title="Box (R)">Box</button><button type="button" data-tool="pick" title="Pick colour (I)">Pick</button>
+  </div>
+  <label for="brush">Brush <span class="status" id="brushv" style="display:inline"></span></label><input type="range" id="brush" min="1" max="6" value="1">
+  <label>Colour</label>
+  <div class="row"><input type="color" id="col" value="#2fd4c4" aria-label="Custom colour"><label style="margin:0;font-weight:400"><input type="checkbox" id="snap" checked> RGB565 snap</label></div>
+  <div class="pal" id="pal" aria-label="Palette"></div>
+  <label>Zoom</label>
+  <div class="row"><button class="btn ghost" id="zout" type="button" aria-label="Zoom out">−</button><span class="status" id="zv"></span><button class="btn ghost" id="zin" type="button" aria-label="Zoom in">+</button><button class="btn ghost" id="zfit" type="button">Fit</button></div>
+  <label><input type="checkbox" id="grid" checked> Pixel grid</label>
+  <div class="row" style="margin-top:12px"><button class="btn ghost" id="undo" type="button" title="Ctrl+Z">Undo</button><button class="btn ghost" id="redo" type="button" title="Ctrl+Y">Redo</button><button class="btn ghost" id="clear" type="button">Clear</button></div>
+  <label>Import</label><button class="btn ghost" id="imp" type="button">Picture, fit to panel</button><input type="file" id="file" accept="image/*" hidden>
+  <label>Export</label>
+  <div class="row"><button class="btn" id="png" type="button">PNG</button><button class="btn ghost" id="png4" type="button">PNG ×4</button><button class="btn ghost" id="hdr" type="button">RGB565 .h</button></div>
+  <label style="font-weight:400"><input type="checkbox" id="swap"> Byte-swap (if your driver wants big-endian)</label>
+  <p class="status" id="msg" aria-live="polite"></p>
+</div>
+<div>
+  <div class="view" id="view"><canvas id="c"></canvas></div>
+  <div class="status" id="pos">–</div>
+  <p class="muted" style="font-size:.85rem;margin-top:10px">Actual size:</p><canvas class="prev" id="prev"></canvas>
+  <p class="muted" style="font-size:.85rem">Keys: <kbd>P</kbd> pen, <kbd>E</kbd> erase, <kbd>F</kbd> fill, <kbd>L</kbd> line, <kbd>R</kbd> box, <kbd>I</kbd> pick, <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo, <kbd>+</kbd>/<kbd>−</kbd> zoom. Right-click erases. On a phone, draw with one finger and zoom with the buttons.</p>
+</div>
+</div>
+</main>
+<footer id="foot"></footer>
+<script src="pixel.js"></script>
+</body></html>

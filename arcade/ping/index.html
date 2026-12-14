@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="workbench"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ping · Arcade · benchtested.dev</title>
+<meta name="description" content="A sonar reflex game: contacts only show when the sweep passes. Tag them before they fade.">
+<link rel="canonical" href="https://benchtested.dev/arcade/ping/">
+<meta property="og:title" content="Ping · benchtested.dev Arcade"><meta property="og:description" content="Tag sonar contacts before they fade.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="/assets/play/play.css"><script src="/assets/play/play.js"></script>
+</head><body data-page="/arcade/ping/">
+<header id="top"></header>
+<section class="hero"><div class="wrap"><div class="kicker">Arcade · Reflex</div><h1>Ping</h1>
+<p class="lede">The scope only shows a contact for a moment, when the sweep passes over it. Tap each one before its echo fades. Miss five and the watch is over. Tapping empty water costs you points.</p></div></section>
+<main class="wrap">
+<div class="row" style="justify-content:space-between;margin-bottom:12px">
+  <div class="hud"><span>Score <b id="score">0</b></span><span>Depth <b id="lvl">1</b></span><span>Lost <b id="lost">0/5</b></span><span>Best <b id="best">–</b></span></div>
+  <div class="row"><button class="btn ghost" id="snd" type="button" aria-pressed="false">Sound off</button></div>
+</div>
+<div class="stage" style="max-width:640px"><canvas id="c" width="720" height="720" aria-label="Sonar scope"></canvas>
+<div class="overlay" id="ov"><h2 id="ovh">Ping</h2><p id="ovp">Tap or click contacts as the sweep lights them up.</p><button class="btn" id="go" type="button">Start watch</button></div></div>
+<p class="muted" style="margin-top:14px">Bright, fast echoes score more. The sweep speeds up every 10 tags. A game in the style of the Poseidon ADV sonar banner; it uses no radio and reads nothing.</p>
+</main>
+<footer id="foot"></footer>
+<script src="ping.js"></script>
+</body></html>
