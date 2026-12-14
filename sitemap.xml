@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://benchtested.dev/</loc></url>
+  <url><loc>https://benchtested.dev/start/</loc></url>
+  <url><loc>https://benchtested.dev/dock/</loc></url>
+  <url><loc>https://benchtested.dev/downloads/</loc></url>
+  <url><loc>https://benchtested.dev/log/</loc></url>
+  <url><loc>https://benchtested.dev/contact/</loc></url>
+  <url><loc>https://benchtested.dev/go/</loc></url>
 </urlset>

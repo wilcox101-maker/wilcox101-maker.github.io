@@ -16,3 +16,26 @@ each taken from that project's README or site.
 Search: `robots.txt` (host-wide, so it covers every project site) lists the sitemaps of this site, Poseidon ADV and
 ReduxOS. `455d50231310b57956e776ed073bcec3.txt` is the public IndexNow key for the whole host: keep it, and use it
 to ping `https://api.indexnow.org/indexnow` after a site changes.
+
+## The other pages
+`tools/pages.py` builds everything beside the home page; `python3 tools/build.py /tmp/out --site .` writes it all
+into the repo, and the same sync Action keeps it current. A page whose data can't be fetched is left as committed.
+
+| Path | What | Source |
+|---|---|---|
+| `/start/` | Start here: what each project needs, first steps, flashing tips, how to check a download | hand-written in `pages.py`, links to each README |
+| `/dock/` | The Dock: browser flasher for released Poseidon ADV firmware | Poseidon's `flash/firmware.json` + its newest release tag |
+| `/downloads/` | Released files with SHA-256 | GitHub release files (GitHub's recorded digest); CardUI's image hashed from the repo |
+| `/log/`, `/log/feed.xml` | Ship's log entries + every release, RSS 2.0 | `content/log.json` (hand-written) + GitHub releases |
+| `/contact/` | Contact form (posts to `benchtestlab.dev/api/contact`) | Turnstile site key in `pages.py` |
+| `/go/` and `/p/`, `/w/`, `/r/`, `/o/`, `/l/`, `/c/`, `/b/`, `/d/`, `/dl/`, `/rss/`, `/hi/` | Short links | `SHORT` in `pages.py` |
+
+**The Dock is gated twice.** It loads flasher code only when `DOCK_BENCH_PASSED = True` (set by PR after a full
+browser flash passes on a real board, naming the result in `DOCK_BENCH_SOURCE`) **and** Poseidon's web images are
+built from the commit of its newest release tag (checked at build time and again in the browser). Otherwise the page
+shows which gate is closed. esptool-js 0.7.1 (Apache-2.0) is vendored in `dock/vendor/`.
+
+**Switches in `tools/pages.py`:** `TURNSTILE_SITEKEY` (empty = the contact page shows the email address instead of a
+form) and `CF_BEACON_TOKEN` (empty = no analytics; set it to the Cloudflare Web Analytics token, which is public, to
+add the cookie-free beacon to every page). **Ship's log:** add an entry to `content/log.json` per release; `charted`
+lists only bench-verified items, each with its source.

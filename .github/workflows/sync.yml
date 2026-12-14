@@ -1,5 +1,6 @@
-# Rebuild index.html from each project's docs/bench.json, so a bench update in a project repo
-# reaches benchtested.dev without hand edits. Commits only when the page actually changes.
+# Rebuild index.html from each project's docs/bench.json, and the other pages (tools/pages.py: Dock, Downloads,
+# Log + RSS, Start here, Contact, short links) from GitHub releases, so a bench update or a release in a project
+# repo reaches benchtested.dev without hand edits. Commits only when a page actually changes.
 name: Sync bench status
 
 on:
@@ -10,7 +11,7 @@ on:
     types: [bench-updated]       # optional instant trigger from a project repo
   push:
     branches: [main]
-    paths: ["tools/build.py", ".github/workflows/sync.yml"]
+    paths: ["tools/**", "content/**", ".github/workflows/sync.yml"]
 
 permissions:
   contents: write
@@ -25,21 +26,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build from each project's bench.json
+      - name: Build from each project's bench.json and releases
+        env:
+          GITHUB_TOKEN: ${{ github.token }}   # read-only API calls (releases, tags); avoids the anonymous rate limit
         run: |
           mkdir -p "$RUNNER_TEMP/out"
-          python3 tools/build.py "$RUNNER_TEMP/out"
+          python3 tools/build.py "$RUNNER_TEMP/out" --site .
           cp "$RUNNER_TEMP/out/workbench.html" index.html
       - name: Commit if the page changed
         id: commit
         run: |
-          if git diff --quiet -- index.html; then
-            echo "No status change."; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
+          git add -A index.html sitemap.xml assets/site.css start dock downloads log contact go \
+            p w r o l c b d dl rss hi
+          if git diff --cached --quiet; then
+            echo "No change."; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
-          git commit -m "Sync bench status from project repos"
+          git commit -m "Sync bench status and releases from project repos"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Ask Pages to rebuild
