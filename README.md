@@ -29,7 +29,7 @@ into the repo, and the same sync Action keeps it current. A page whose data can'
 | `/log/`, `/log/feed.xml` | Ship's log entries + every release, RSS 2.0 | `content/log.json` (hand-written) + GitHub releases |
 | `/contact/` | Contact form (posts to `benchtestlab.dev/api/contact`) | Turnstile site key in `pages.py` |
 | `/go/` and `/p/`, `/w/`, `/r/`, `/o/`, `/l/`, `/c/`, `/b/`, `/d/`, `/dl/`, `/rss/`, `/hi/` | Short links | `SHORT` in `pages.py` |
-| `/resources/` | Index of the bench resources below | `tools/resources.py` |
+| `/resources/` | Index of the bench resources below, plus "From other makers": outbound links only, our own wording, nothing copied | `tools/resources.py` (`EXTERNAL`) |
 | `/bench/` | Bench board: passes, fails and fixes per project over time, every run cited | `content/bench-history.json` (or a `history` array in a repo's `docs/bench.json`, which wins) + live `chip` badges |
 | `/ask/` | Ask the bench: request a board or feature test (same endpoint as contact, topic "Bench request") + GitHub issue links | Turnstile site key in `pages.py` |
 | `/pinouts/` | Printable pin cards; each pin tagged *bench* or *source*, guessed pins left off | `content/pinouts.json` |
