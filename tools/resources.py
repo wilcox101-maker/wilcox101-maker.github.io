@@ -516,6 +516,15 @@ project's safety notes.</p>"""
 
 
 # ------------------------------------------------------------------ index
+# External references, linked only (no diagrams, text or logos copied). (url, title, our description, who made it)
+EXTERNAL = [
+    ("https://valleytechsolutions.tech/pages/bwm-technical-reference-guide",
+     "Black Wire Maker's Technical Reference Guide",
+     "A searchable, in-browser workbench of board pinouts, GPIO maps, displays, sensors and wiring guides for ESP32, "
+     "Arduino, Raspberry Pi and RP2040/RP2350 boards. A desktop version is offered for offline use.",
+     "By Kal at Valleytech Custom Solutions. External site; no affiliation."),
+]
+
 def resources_page():
     items = [("/bench/", "Bench board", "Passes, fails and fixes per project, from recorded bench runs only."),
              ("/ask/", "Ask the bench", "Request a board or feature to be tested on real hardware."),
@@ -524,8 +533,12 @@ def resources_page():
              ("/rigs/", "Rig files", "3D-print files and wiring diagrams from the public repos, with licences.")]
     cards = "".join(f'<article class="card"><h3><a href="{u}">{e(t)}</a></h3><p class="muted">{e(d)}</p></article>'
                     for u, t, d in items)
+    # Other makers' references: a plain outbound link and our own one-line description, nothing copied.
+    ext = "".join(f'<article class="card"><h3><a href="{u}" rel="noopener">{e(t)}</a></h3><p class="muted">{e(d)}</p>'
+                  f'<p class="muted">{e(by)}</p></article>' for u, t, d, by in EXTERNAL)
     return pages.page("/resources/", "Bench resources", "Tools and references from the bench, free to use.",
-                      f'<div class="cards">{cards}</div>', kicker="Free to use",
+                      f'<div class="cards">{cards}</div><h2>From other makers</h2><div class="cards">{ext}</div>',
+                      kicker="Free to use",
                       lede="Tools and references from the bench, free to use for your own builds.")
 
 
