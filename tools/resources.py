@@ -20,7 +20,7 @@ RAW = "https://raw.githubusercontent.com/wilcox101-maker/"
 # Repos scanned for rig files (3D-print models and wiring diagrams) on their default branch.
 RIG_REPOS = [("poseidon_adv", "Poseidon ADV"), ("ReduxOS-Allwinner-H700", "ReduxOS"),
              ("Open-Source-OBDII-Scan-Tool", "OBD-II Scan Tool"), ("KITT-LED-Strip-Car-Mod", "LED light bar"),
-             ("Cardputer-ADV-CardUI", "CardUI Launcher")]
+             ("Cardputer-ADV-CardUI", "CardUI Launcher"), ("ESP32-S3-ADV-Max", "ADV Max")]
 PRINT_EXT = (".stl", ".3mf", ".step", ".stp", ".scad", ".obj", ".f3d", ".f3z")
 CAD_EXT = (".kicad_sch", ".kicad_pcb", ".fzz", ".sch", ".brd")
 WIRING_WORDS = ("wiring", "schematic", "pinout", "harness", "wire-diagram", "hookup")

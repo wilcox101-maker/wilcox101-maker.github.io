@@ -220,6 +220,8 @@ def start_page():
          [("Try the simulator", SITE + "KITT-LED-Strip-Car-Mod/simulator/"), ("Safety and the law", GH + "KITT-LED-Strip-Car-Mod#safety-and-the-law")]),
         ("CardUI Launcher", "#4C8DFF", "An M5Stack Cardputer ADV.",
          [("How to flash", GH + "Cardputer-ADV-CardUI#flashing"), ("Build from source", GH + "Cardputer-ADV-CardUI#building")]),
+        ("ADV Max", "#FF9F1C", "Nothing yet: it is at the design stage and has not been built. The planned parts are on its build page.",
+         [("Build page", "https://benchtestlab.dev/adv-max/"), ("Source", GH + "ESP32-S3-ADV-Max")]),
     ]
     cards = "".join(
         f'<article class="card" style="--a:{a}"><h3>{e(n)}</h3><p class="muted"><b style="color:var(--paper)">You need:</b> {e(need)}</p>'

@@ -7,7 +7,8 @@
     {"repo": "KITT-LED-Strip-Car-Mod", "name": "LED light bar"},
     {"repo": "Open-Source-OBDII-Scan-Tool", "name": "OBD-II Scan Tool",
      "none": "No dated bench runs recorded. The README's Tested platforms table lists Windows checks by version and one item verified on a real truck (TPMS DIDs 2813-2816)."},
-    {"repo": "Cardputer-ADV-CardUI", "name": "CardUI Launcher", "none": "No bench results recorded yet."}
+    {"repo": "Cardputer-ADV-CardUI", "name": "CardUI Launcher", "none": "No bench results recorded yet."},
+    {"repo": "ESP32-S3-ADV-Max", "name": "ADV Max", "none": "Design stage. Nothing has been built or bench-tested yet."}
   ],
   "runs": [
     {"repo": "poseidon_adv", "date": "2026-11-04", "label": "v0.9.1 release checks (POS-AUDIT-120, 121)", "pass": 2, "fail": 0, "fix": 0,
