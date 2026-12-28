@@ -67,7 +67,7 @@ PROJECTS = [
                 "Nothing has been flashed, wired or measured yet. Next: Meter checks, then a first flash over USB.",
          bench="Bench: not started", licence="MIT",
          links=[("Build page", "https://benchtestlab.dev/adv-max/"), ("Source", GH + "ESP32-S3-ADV-Max")],
-         alt="ADV Max layout drawing: a screen board, an expansion bay and a full keyboard in one case, marked design stage"),
+         alt="ADV Max design render: a framed screen, an expansion bay and a full keyboard in one dark case, marked design stage"),
 ]
 ALSO = [("Baremetal Lab", "Browser generator for a dual-NIC home-lab docker-compose.", SITE + "baremetal-lab/")]
 
