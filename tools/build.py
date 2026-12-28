@@ -59,6 +59,15 @@ PROJECTS = [
          bench="Bench: not logged yet", licence="MIT",
          links=[("How to flash", GH + "Cardputer-ADV-CardUI#flashing"), ("Source", GH + "Cardputer-ADV-CardUI")],
          alt="CardUI Launcher cover (art by INLEI12138): the Cardputer ADV home screen with icon tiles"),
+    dict(key="advmax", repo="ESP32-S3-ADV-Max", name="ADV Max", kind="Handheld build", accent="#FF9F1C",
+         tag="A bigger screen and a full keyboard for Cardputer ADV apps.",
+         what="A home-built M5Stack Cardputer ADV work-alike: a LAFVIN retro game board, an ESP32-S3 N16R8 and a full "
+              "keyboard. Cardputer ADV apps can be rebuilt from source for it.",
+         status="Design stage, not released. The firmware builds, its 11 unit tests pass and the schematic has no rule errors. "
+                "Nothing has been flashed, wired or measured yet. Next: Meter checks, then a first flash over USB.",
+         bench="Bench: not started", licence=None,
+         links=[("Build page", "https://benchtestlab.dev/adv-max/"), ("Source", GH + "ESP32-S3-ADV-Max")],
+         alt="ADV Max layout drawing: a screen board, an expansion bay and a full keyboard in one case, marked design stage"),
 ]
 ALSO = [("Baremetal Lab", "Browser generator for a dual-NIC home-lab docker-compose.", SITE + "baremetal-lab/")]
 
