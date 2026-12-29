@@ -222,6 +222,9 @@ def start_page():
          [("How to flash", GH + "Cardputer-ADV-CardUI#flashing"), ("Build from source", GH + "Cardputer-ADV-CardUI#building")]),
         ("ADV Max", "#FF9F1C", "Nothing yet: it is at the design stage and has not been built. The planned starting kit costs about $33; every part is on its build page.",
          [("Build page", "https://benchtestlab.dev/adv-max/"), ("Source", GH + "ESP32-S3-ADV-Max")]),
+        ("LAFVIN Maxxed", "#FF28B4", "A LAFVIN Retro Game Kit (ESP32-S3 N16R8), and a PC with ESP-IDF 5.3 to build the image. There is no download yet.",
+         [("Project page", "https://benchtestlab.dev/lafvin/"), ("Build it", GH + "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed#build"),
+          ("Report a bug", GH + "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/issues")]),
     ]
     cards = "".join(
         f'<article class="card" style="--a:{a}"><h3>{e(n)}</h3><p class="muted"><b style="color:var(--paper)">You need:</b> {e(need)}</p>'

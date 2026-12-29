@@ -8,7 +8,8 @@
     {"repo": "Open-Source-OBDII-Scan-Tool", "name": "OBD-II Scan Tool",
      "none": "No dated bench runs recorded. The README's Tested platforms table lists Windows checks by version and one item verified on a real truck (TPMS DIDs 2813-2816)."},
     {"repo": "Cardputer-ADV-CardUI", "name": "CardUI Launcher", "none": "No bench results recorded yet."},
-    {"repo": "ESP32-S3-ADV-Max", "name": "ADV Max", "none": "Design stage. Nothing has been built or bench-tested yet."}
+    {"repo": "ESP32-S3-ADV-Max", "name": "ADV Max", "none": "Design stage. Nothing has been built or bench-tested yet."},
+    {"repo": "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed", "name": "LAFVIN Maxxed"}
   ],
   "runs": [
     {"repo": "poseidon_adv", "date": "2026-11-04", "label": "v0.9.1 release checks (POS-AUDIT-120, 121)", "pass": 2, "fail": 0, "fix": 0,
@@ -34,6 +35,8 @@
     {"repo": "ReduxOS-Allwinner-H700", "date": "2026-12-11", "label": "Bench 8 (diagnosis)", "pass": null, "fail": null, "fix": 1,
      "summary": "Bluetooth up on 14 of 14 warm reboots, 0 of 5 cold power-ups; the boot-time retry (#64) rescued every cold boot it ran on.", "source": "docs/status.md"},
     {"repo": "KITT-LED-Strip-Car-Mod", "date": "2026-10-15", "label": "Proof of concept", "pass": 3, "fail": 0, "fix": 0,
-     "summary": "Strip and driver lit, sweep firmware, web UI from a phone: 3 of 7 checks; the other 4 are still planned.", "source": "docs/bench/2026-10-15.md"}
+     "summary": "Strip and driver lit, sweep firmware, web UI from a phone: 3 of 7 checks; the other 4 are still planned.", "source": "docs/bench/2026-10-15.md"},
+    {"repo": "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed", "date": "2026-12-29", "label": "First day on the kit", "pass": null, "fail": null, "fix": 0,
+     "summary": "Game Boy Advance, Pac-Man, Space Cadet pinball, Neon grid and its screen saver, Shut down, covers, the status light and card updates work. The card did not answer in SD 1-bit mode.", "source": "README.md"}
   ]
 }

@@ -68,6 +68,15 @@ PROJECTS = [
          bench="Bench: not started", licence="MIT",
          links=[("Build page", "https://benchtestlab.dev/adv-max/"), ("Source", GH + "ESP32-S3-ADV-Max")],
          alt="ADV Max design render: a framed screen, an expansion bay and a full keyboard in one dark case, marked design stage"),
+    dict(key="lafvin", repo="Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed", name="LAFVIN Maxxed", kind="Handheld firmware", accent="#FF28B4",
+         tag="More games and better menus for a small kit.",
+         what="Better firmware for the LAFVIN Retro Game Kit, an ESP32-S3 handheld. A Retro-Go fork that ad"
+              "ds Game Boy Advance, arcade boards, Space Cadet pinball and four menu looks.",
+         status="Runs on one LAFVIN kit. Working there: Game Boy Advance games, Pac-Man, Space Cadet pinball at full speed, the Neon grid menu and its screen saver, covers, the status light, Shut down and updates from the card. USB modes, Sleep, Bluetooth pads and Wi-Fi updates have no result yet. "
+                "Next: Try the new system icons and the other arcade games on the kit. No download yet; you build the image yourself.",
+         bench="Runs on the kit", licence="GPL-2.0",
+         links=[("Project page", "https://benchtestlab.dev/lafvin/"), ("Source", GH + "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed")],
+         alt="LAFVIN Maxxed menus: the Neon grid look beside the Side wheel and Terminal looks"),
 ]
 ALSO = [("Baremetal Lab", "Browser generator for a dual-NIC home-lab docker-compose.", SITE + "baremetal-lab/")]
 
@@ -75,7 +84,7 @@ TITLE = "wilcox101-maker"
 LEDE = ("Open firmware, tools and hardware mods, built in the open. "
         "Each status line says only what has been checked on real hardware.")
 FOOT = ("All projects are free and open source. Security tools are for authorised use on equipment you own; "
-        "check your local radio transmit law. M5Stack, Anbernic, Ford and OBDLink are named for compatibility only; "
+        "check your local radio transmit law. M5Stack, Anbernic, LAFVIN, Ford and OBDLink are named for compatibility only; "
         "no affiliation.")
 
 e = html.escape
