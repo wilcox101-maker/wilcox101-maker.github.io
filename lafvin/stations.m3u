@@ -1,0 +1,108 @@
+#EXTM3U
+#EXTGRP:Ambient
+#EXTINF:-1,Ambient Sleeping Pill
+http://radio.stereoscenic.com/asp-s
+#EXTGRP:Blues
+#EXTINF:-1,Rock Antenne - Blues Rock
+https://stream.rockantenne.de/blues-rock/stream/mp3
+#EXTGRP:Chillout
+#EXTINF:-1,Radio Paradise - Mellow Mix
+http://stream.radioparadise.com/mellow-192
+#EXTINF:-1,Chillout Antenne
+https://stream.rockantenne.de/chillout/stream/mp3
+#EXTINF:-1,Radio Paradise - Velvet
+http://stream.radioparadise.com/velvet-192
+#EXTGRP:Classical
+#EXTINF:-1,WCPE The Classical Station
+http://playerservices.streamtheworld.com/api/livestream-redirect/WCPE_FM.mp3
+#EXTINF:-1,Radio Swiss Classic
+https://stream.srg-ssr.ch/srgssr/rsc_de/mp3/128
+#EXTGRP:Country and roots
+#EXTINF:-1,Country Antenne
+https://stream.rockantenne.de/country-antenne/stream/mp3
+#EXTINF:-1,Radio Paradise - KFAT
+http://stream.radioparadise.com/kfat-192
+#EXTINF:-1,WDVX East Tennessee
+https://wdvx.streamguys1.com/live
+#EXTGRP:Folk
+#EXTINF:-1,Folk Alley
+http://freshgrass.streamguys1.com/folkalley-128mp3
+#EXTINF:-1,Folk Alley - Fresh Cuts
+http://freshgrass.streamguys1.com/freshcuts-128mp3
+#EXTINF:-1,Folk Alley - Classic Folk
+http://freshgrass.streamguys1.com/ss1-128mp3
+#EXTINF:-1,Folk Alley - Irish
+http://freshgrass.streamguys1.com/irish-128mp3
+#EXTINF:-1,WUMB Boston
+http://wumb.streamguys1.com/wumb919fast
+#EXTGRP:Game music
+#EXTINF:-1,Rainwave - Game Music
+http://allrelays.rainwave.cc/game.mp3
+#EXTINF:-1,Rainwave - Chiptunes
+http://allrelays.rainwave.cc/chiptune.mp3
+#EXTINF:-1,Rainwave - OC ReMix
+http://allrelays.rainwave.cc/ocremix.mp3
+#EXTINF:-1,Rainwave - Covers
+http://allrelays.rainwave.cc/covers.mp3
+#EXTINF:-1,Rainwave - All
+http://allrelays.rainwave.cc/all.mp3
+#EXTGRP:Jazz
+#EXTINF:-1,Jazz24
+https://knkx-live-a.edge.audiocdn.com/6285_128k
+#EXTINF:-1,Radio Swiss Jazz
+https://stream.srg-ssr.ch/srgssr/rsj/mp3/128
+#EXTGRP:Metal
+#EXTINF:-1,Rock Antenne - Heavy Metal
+https://stream.rockantenne.de/heavy-metal/stream/mp3
+#EXTINF:-1,Rock Antenne - Modern Metal
+https://stream.rockantenne.de/modern-metal/stream/mp3
+#EXTINF:-1,Rock Antenne - Hair Metal
+https://stream.rockantenne.de/hair-metal/stream/mp3
+#EXTINF:-1,Rock Antenne - Symphonic Rock
+https://stream.rockantenne.de/symphonic-rock/stream/mp3
+#EXTINF:-1,Rock Antenne - Gothic
+https://stream.rockantenne.de/gothic/stream/mp3
+#EXTGRP:Mixed
+#EXTINF:-1,Radio Paradise - Main Mix
+http://stream.radioparadise.com/mp3-192
+#EXTINF:-1,Radio Paradise - Beyond
+http://stream.radioparadise.com/beyond-192
+#EXTINF:-1,Radio 2050
+http://stream.radioparadise.com/radio2050-192
+#EXTGRP:Oldies
+#EXTINF:-1,Oldie Antenne
+https://stream.rockantenne.de/oldie-antenne/stream/mp3
+#EXTINF:-1,Rock Antenne - Rock and Roll
+https://stream.rockantenne.de/rockandroll/stream/mp3
+#EXTINF:-1,Rock Antenne - Rockabilly
+https://stream.rockantenne.de/rockabilly/stream/mp3
+#EXTGRP:Pop
+#EXTINF:-1,Radio Swiss Pop
+https://stream.srg-ssr.ch/srgssr/rsp/mp3/128
+#EXTGRP:Rock
+#EXTINF:-1,Radio Paradise - Rock Mix
+http://stream.radioparadise.com/rock-192
+#EXTINF:-1,Rock Antenne
+https://stream.rockantenne.de/rockantenne/stream/mp3
+#EXTINF:-1,Rock Antenne - 70s
+https://stream.rockantenne.de/70er-rock/stream/mp3
+#EXTINF:-1,Rock Antenne - 80s
+https://stream.rockantenne.de/80er-rock/stream/mp3
+#EXTINF:-1,Rock Antenne - 90s
+https://stream.rockantenne.de/90er-rock/stream/mp3
+#EXTINF:-1,Rock Antenne - Alternative
+https://stream.rockantenne.de/alternative/stream/mp3
+#EXTINF:-1,Rock Antenne - Grunge
+https://stream.rockantenne.de/grunge/stream/mp3
+#EXTINF:-1,Rock Antenne - Indie
+https://stream.rockantenne.de/indie/stream/mp3
+#EXTINF:-1,Rock Antenne - Punk
+https://stream.rockantenne.de/punkrock/stream/mp3
+#EXTINF:-1,Rock Antenne - Soft Rock
+https://stream.rockantenne.de/soft-rock/stream/mp3
+#EXTGRP:Soul and dance
+#EXTINF:-1,Radio Paradise - ParaSoul
+http://stream.radioparadise.com/parasoul-192
+#EXTGRP:World
+#EXTINF:-1,Radio Paradise - The Globe
+http://stream.radioparadise.com/global-192
