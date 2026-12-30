@@ -75,7 +75,7 @@ PROJECTS = [
          status="Runs on one LAFVIN kit. Working there: Game Boy Advance games, Pac-Man, Space Cadet pinball at full speed, the Neon grid menu and its screen saver, covers, the status light, Shut down and updates from the card. USB modes, Sleep, Bluetooth pads and Wi-Fi updates have no result yet. "
                 "Next: Try the new system icons and the other arcade games on the kit. No download yet; you build the image yourself.",
          bench="Runs on the kit", licence="GPL-2.0",
-         links=[("Project page", "https://benchtestlab.dev/lafvin/"), ("Source", GH + "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed")],
+         links=[("Project page", "https://benchtestlab.dev/lafvin/"), ("Apps", SITE + "lafvin/"), ("Source", GH + "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed")],
          alt="LAFVIN Maxxed menus: the Neon grid look beside the Side wheel and Terminal looks"),
 ]
 ALSO = [("Baremetal Lab", "Browser generator for a dual-NIC home-lab docker-compose.", SITE + "baremetal-lab/")]

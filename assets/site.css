@@ -39,3 +39,5 @@ label{display:block;font-weight:600;font-size:.92rem;margin:14px 0 4px}
 input[type=text],input[type=email],select,textarea{width:100%;max-width:40rem;background:#090B0E;color:var(--paper);
 border:1px solid var(--rule);border-radius:8px;padding:9px 11px;font:1rem var(--sans)}
 textarea{min-height:9rem;resize:vertical}.hp{position:absolute;left:-9999px}
+.cards.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}.shot{display:block;width:100%;height:auto;border-radius:8px;margin:10px 0}
+.sum{font:.78rem/1.4 var(--mono);word-break:break-all;color:var(--muted)}summary{cursor:pointer;color:var(--muted)}

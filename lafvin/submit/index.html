@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Submit an app · benchtested.dev</title>
+<meta name="description" content="How to offer an app for the LAFVIN Retro Game Kit: send the source, we read it, build it and list it.">
+<meta property="og:type" content="website"><meta property="og:title" content="Submit an app · benchtested.dev">
+<meta property="og:description" content="How to offer an app for the LAFVIN Retro Game Kit: send the source, we read it, build it and list it."><meta property="og:url" content="https://benchtested.dev/lafvin/submit/">
+<link rel="canonical" href="https://benchtested.dev/lafvin/submit/">
+<link rel="alternate" type="application/rss+xml" title="benchtested.dev log" href="/log/feed.xml">
+<meta name="color-scheme" content="dark"><link rel="stylesheet" href="/assets/site.css">
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="/">wilcox101-maker</a><nav class="nav" aria-label="Site"><a href="/">Projects</a><a href="/start/">Start here</a><a href="/dock/">Dock</a><a href="/downloads/">Downloads</a><a href="/log/">Log</a><a href="/bench/">Bench</a><a href="/resources/">Resources</a><a href="/arcade/">Arcade</a><a href="/workshop/">Workshop</a><a href="/contact/">Contact</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="kicker">LAFVIN Maxxed</div><h1>Submit an app</h1><p class="lede">Wrote something for the LAFVIN kit? Send us the source code. We read it, build it and, if all is well, list it for everyone.</p></div></section><main class="wrap"><h2>How it works</h2>
+<ol>
+<li><b>You send the source code</b> as a pull request on <a href="https://github.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed">our GitHub repository</a>, in a folder of its own.</li>
+<li><b>We read all of it</b> and may ask you about it there.</li>
+<li><b>We build it ourselves</b> and run it through the same checks as the kit.</li>
+<li><b>The owner of this project says yes or no.</b> Only then does it go in the list, with your licence and a link to your source.</li>
+</ol>
+<p>An update goes the same way.</p>
+<p><a class="btn" href="https://github.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/blob/main/docs/lafvin/submit-an-app.md">Read the guide and start</a> <a class="btn ghost" href="https://github.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/issues">Ask first</a></p>
+<h2>What we need from you</h2>
+<ul>
+<li>The complete source, starting from our example app <a href="https://github.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/tree/main/extras/kit-test">kit-test</a>.</li>
+<li>An open-source licence, also for every library, font, picture and sound in it.</li>
+<li>One or two sentences that say what it does.</li>
+<li>Which files on the card it reads and writes, and which servers it talks to.</li>
+<li>How you tried it. "Not on a kit yet" is fine; the list will say so.</li>
+</ul>
+<h2>What we don't take</h2>
+<ul>
+<li>Built files. We list only what we built from source we read.</li>
+<li>Games, ROMs, BIOS files, or anything you have no right to pass on.</li>
+<li>Code that is hidden, scrambled or downloaded while it runs.</li>
+<li>Apps that collect data about people or show adverts.</li>
+</ul>
+<h2>Why so strict?</h2>
+<p>An app has the whole kit to itself: it can write to the flash and to the card. Automatic checks prove that a file is the one we
+listed, not that it does no harm. Reading the source is the part that protects people.</p>
+<p>Found something wrong with an app in the list? <a href="/contact/">Tell us</a>, and we'll take it off while we look.</p>
+<details><summary>For the technical reader</summary><ul>
+<li>ESP-IDF v5.3.2, ESP32-S3, one flash slot of 1,920 KB. Built with <code>extras/kit</code>, which hands the next start back to the launcher
+before anything else runs; the kit installs nothing without it.</li>
+<li>The folder is <code>extras/&lt;id&gt;/</code>. The id has at most 15 characters: a-z, 0-9 and -.</li>
+<li>Please leave <code>store/</code> alone. We write the list and add the built file.</li>
+<li>Checks on a pull request run with a read-only token and no secrets.</li>
+</ul></details>
+<p><a href="/lafvin/">Back to the apps</a></p></main>
+<footer class="foot"><div class="wrap"><div class="links"><a href="/log/feed.xml">RSS</a><a href="/contact/">Contact</a>
+<a href="https://github.com/wilcox101-maker">GitHub</a><a href="/go/">Short links</a></div><p>All projects are free and open source. Security tools are for authorised use on equipment you own; check your local radio transmit law. Third-party product names are for compatibility only; no affiliation.</p></div></footer>
+</body></html>
