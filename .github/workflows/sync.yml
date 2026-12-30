@@ -25,7 +25,14 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4; pinned, as this job can write to the site
+      - name: Check and copy the LAFVIN kit's app list
+        # Kits read lafvin/apps.json here first and GitHub's copy second. A list that can't be fetched (2) or breaks a rule
+        # (3) leaves the committed one as it is; the last step then turns this run red for a refused one.
+        id: store
+        run: |
+          code=0; python3 tools/store.py sync . || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
       - name: Build from each project's bench.json and releases
         env:
           GITHUB_TOKEN: ${{ github.token }}   # read-only API calls (releases, tags); avoids the anonymous rate limit
@@ -33,14 +40,6 @@ jobs:
           mkdir -p "$RUNNER_TEMP/out"
           python3 tools/build.py "$RUNNER_TEMP/out" --site .
           cp "$RUNNER_TEMP/out/workbench.html" index.html
-      - name: Copy the LAFVIN kit's app list
-        # The kit reads lafvin/apps.json here first and GitHub's copy second, so the two must be the same.
-        # A list that can't be fetched or read leaves the committed one as it is.
-        run: |
-          curl -fsS --max-time 30 -o "$RUNNER_TEMP/apps.json" \
-            https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/apps.json \
-            && jq -e '.format == 1 and (.apps | type == "array")' "$RUNNER_TEMP/apps.json" > /dev/null \
-            && cp "$RUNNER_TEMP/apps.json" lafvin/apps.json || echo "The app list was not fetched; keeping the old one."
       - name: Commit if the page changed
         id: commit
         run: |
@@ -60,3 +59,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         # A push made with the Actions token may not start a Pages build by itself.
         run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "Pages build request failed; the next push rebuilds it."
+      - name: Say so if the app list was refused
+        if: steps.store.outputs.code != '0' && steps.store.outputs.code != '2'
+        run: |
+          echo "::error::The LAFVIN app list was refused, see the first step. The site still has the last good one."
+          exit 1

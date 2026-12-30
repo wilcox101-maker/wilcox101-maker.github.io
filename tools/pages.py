@@ -161,10 +161,16 @@ label{display:block;font-weight:600;font-size:.92rem;margin:14px 0 4px}
 input[type=text],input[type=email],select,textarea{width:100%;max-width:40rem;background:#090B0E;color:var(--paper);
 border:1px solid var(--rule);border-radius:8px;padding:9px 11px;font:1rem var(--sans)}
 textarea{min-height:9rem;resize:vertical}.hp{position:absolute;left:-9999px}
+.cards.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}.shot{display:block;width:100%;height:auto;border-radius:8px;margin:10px 0}
+.sum{font:.78rem/1.4 var(--mono);word-break:break-all;color:var(--muted)}summary{cursor:pointer;color:var(--muted)}
 """
 
 FOOT = ("All projects are free and open source. Security tools are for authorised use on equipment you own; "
         "check your local radio transmit law. Third-party product names are for compatibility only; no affiliation.")
+
+
+# frame-ancestors is not in here because a browser ignores it in a <meta>, and GitHub Pages can't send headers.
+STRICT_CSP = "default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
 
 
 def analytics():
@@ -174,21 +180,23 @@ def analytics():
             f"data-cf-beacon='{{\"token\": \"{e(CF_BEACON_TOKEN)}\"}}'></script>")
 
 
-def page(path, title, desc, body, kicker="", lede="", extra_head=""):
-    """One full page. path = site path like '/dock/'."""
+def page(path, title, desc, body, kicker="", lede="", extra_head="", strict=False):
+    """One full page. path = site path like '/dock/'. strict = no script may run on it, not even the visit counter: for
+    pages that show text from outside this repo. Such a body can't use style="..." either."""
+    policy = f'<meta http-equiv="Content-Security-Policy" content="{e(STRICT_CSP)}">\n' if strict else ""
     nav = "".join(f'<a href="{u}"' + (' aria-current="page"' if u == path else "") + f">{t}</a>" for t, u in NAV)
     hero = (f'<section class="hero"><div class="wrap"><div class="kicker">{e(kicker)}</div><h1>{e(title)}</h1>'
             f'<p class="lede">{lede}</p></div></section>') if title else ""
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+{policy}<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)} · benchtested.dev</title>
 <meta name="description" content="{e(desc)}">
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)} · benchtested.dev">
 <meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE.rstrip('/')}{path}">
 <link rel="canonical" href="{SITE.rstrip('/')}{path}">
 <link rel="alternate" type="application/rss+xml" title="benchtested.dev log" href="/log/feed.xml">
-<meta name="color-scheme" content="dark"><link rel="stylesheet" href="/assets/site.css">{extra_head}{analytics()}
+<meta name="color-scheme" content="dark"><link rel="stylesheet" href="/assets/site.css">{extra_head}{"" if strict else analytics()}
 </head><body>
 <header class="top"><div class="wrap"><a class="brand" href="/">wilcox101-maker</a><nav class="nav" aria-label="Site">{nav}</nav></div></header>
 {hero}<main class="wrap">{body}</main>
@@ -223,7 +231,7 @@ def start_page():
         ("ADV Max", "#FF9F1C", "Nothing yet: it is at the design stage and has not been built. The planned starting kit costs about $33; every part is on its build page.",
          [("Build page", "https://benchtestlab.dev/adv-max/"), ("Source", GH + "ESP32-S3-ADV-Max")]),
         ("LAFVIN Maxxed", "#FF28B4", "A LAFVIN Retro Game Kit (ESP32-S3 N16R8), and a PC with ESP-IDF 5.3 to build the image. There is no download yet.",
-         [("Project page", "https://benchtestlab.dev/lafvin/"), ("Build it", GH + "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed#build"),
+         [("Project page", "https://benchtestlab.dev/lafvin/"), ("Apps", "/lafvin/"), ("Build it", GH + "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed#build"),
           ("Report a bug", GH + "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/issues")]),
     ]
     cards = "".join(
@@ -527,12 +535,17 @@ def build(root, log_style="workbench", report=print):
         put("log/feed.xml", feed_xml(ents, led))
     except Missing as x:
         report(f"skipped log: {x}")
+    import store  # the LAFVIN kit's app store (tools/store.py)
+    try:
+        store.build(root, put)
+    except Missing as x:
+        report(f"skipped the app store: {x}")
     import resources  # bench board, Ask the bench, pin cards, serial monitor, rig files (tools/resources.py)
     resources.build(put, report)
 
 
 SITEMAP_PATHS = ["", "start/", "dock/", "downloads/", "log/", "contact/", "go/",
-                 "bench/", "ask/", "pinouts/", "serial/", "rigs/", "resources/",
+                 "lafvin/", "lafvin/submit/", "bench/", "ask/", "pinouts/", "serial/", "rigs/", "resources/",
                  "arcade/", "arcade/trace/", "arcade/ping/", "arcade/bands/", "arcade/term/",
                  "workshop/", "workshop/ascii/", "workshop/pixel/"]
 

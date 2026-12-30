@@ -1,0 +1,20 @@
+# Tests for the LAFVIN app store's checks and page. Read-only, no secrets: safe for pull requests from strangers.
+name: Test the app store
+
+on:
+  pull_request:
+    paths: ["tools/store.py", "tools/store_list.py", "tools/test_store.py", "tools/pages.py", "lafvin/**", ".github/workflows/*.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: python3 tools/test_store.py

@@ -35,7 +35,12 @@ into the repo, and the same sync Action keeps it current. A page whose data can'
 | `/pinouts/` | Printable pin cards; each pin tagged *bench* or *source*, guessed pins left off | `content/pinouts.json` |
 | `/serial/` | Web Serial monitor (Chrome/Edge desktop), all local | `serial/serial.js` written by `resources.py` |
 | `/rigs/` | 3D-print, schematic/PCB and wiring files that exist in the public repos, with licence + SHA-256 | GitHub git trees API, hourly |
-| `/lafvin/apps.json` | List of extra apps the LAFVIN kit's Apps page reads (no page for people) | `store/apps.json` in the LAFVIN repo, copied hourly |
+| `/lafvin/apps.json` | List of extra apps that LAFVIN kits read: **the address must not change** | `store/apps.json` in the LAFVIN repo, checked and copied hourly by `tools/store.py` |
+| `/lafvin/`, `/lafvin/submit/` | The app store for people, and how to submit an app. No scripts, strict content security policy | `tools/store.py`, from the checked list |
+
+**The app list is treated as hostile.** `tools/store_list.py` (the same file as in the LAFVIN repo's `tools/lafvin/`; change both)
+refuses the whole list if anything in it is not expressly allowed, and `store.py` then compares every app's file with it. A refused
+list leaves the old one in place and turns the sync run red. Tests: `python3 tools/test_store.py`.
 
 **The Dock is gated twice.** It loads flasher code only when `DOCK_BENCH_PASSED = True` (set by PR after a full
 browser flash passes on a real board, naming the result in `DOCK_BENCH_SOURCE`) **and** Poseidon's web images are
