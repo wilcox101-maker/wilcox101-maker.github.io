@@ -86,6 +86,8 @@ def check_entry(entry, official=False):
         for field in ("name", "about", "licence"):
             if re.search("[<>]", entry.get(field, "")):
                 raise BadList("%s has < or > in it" % field)
+        if max(entry["name"]) > "\xff":  # letters of other alphabets can look just like ours, and so one app like another
+            raise BadList("name has letters from another alphabet: %s" % shown(entry["name"]))
         if not re.fullmatch(OFFICIAL_VERSION, entry["version"]):
             raise BadList("version is not allowed: %s" % shown(entry["version"]))
         if not re.fullmatch(OFFICIAL_SOURCE, entry["source"]) or "/." in entry["source"]:
@@ -113,13 +115,17 @@ def read_list(raw, official=False):
         raise BadList("not a list for this kit")
     if len(data["apps"]) > APPS_MAX:
         raise BadList("more than %d apps" % APPS_MAX)
-    seen = set()
+    seen, names = set(), set()
     for number, entry in enumerate(data["apps"], 1):
         try:
             check_entry(entry, official)
             if entry["id"] in seen:
                 raise BadList("listed twice")
+            name = re.sub("[^a-z0-9]", "", unicodedata.normalize("NFKD", entry["name"]).lower())
+            if official and (not name or name in names):
+                raise BadList("another app has this name: %s" % shown(entry["name"]))
         except BadList as e:
             raise BadList("app %d: %s" % (number, e))
         seen.add(entry["id"])
+        names.add(name)
     return data["apps"]

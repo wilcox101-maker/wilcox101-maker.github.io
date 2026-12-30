@@ -60,6 +60,12 @@ for field, value in (("name", "<script>alert(1)</script>"), ("source", "javascri
     code, message, left = run_sync(listed({**ENTRY, field: value}))
     check((code, left) == (3, b"old") and "\n" not in message, "refused: %s = %r" % (field, value))
 
+other = b"new" * 3000
+renewed = {**ENTRY, "sha256": hashlib.sha256(other).hexdigest()}
+check(run_sync(listed(renewed), other, old=good)[::2] == (3, good), "a new file under the old version: refused")
+renewed.update(version="1.1", download=OFFICIAL_DOWNLOAD % ("test", "1.1"))
+check(run_sync(listed(renewed), other, old=good)[0] == 0, "a new file under a new version: copied")
+
 
 # The signature, with keys made for this run
 with tempfile.TemporaryDirectory() as work:

@@ -52,6 +52,13 @@ def _number(raw):
         return 0
 
 
+def _apps(raw):
+    try:
+        return read_list(raw)
+    except BadList:
+        return []
+
+
 def sync(root, fetch=_fetch, keys=KEYS):
     """Returns the exit code and what to say"""
     target = pathlib.Path(root) / "lafvin/apps.json"
@@ -68,6 +75,10 @@ def sync(root, fetch=_fetch, keys=KEYS):
         apps = read_list(raw, official=True)
         if _number(raw) < _number(old):
             raise BadList("its number is lower than that of the list here")
+        before = {(a["id"], a["version"]): a["sha256"] for a in _apps(old)}
+        for app in apps:
+            if before.get((app["id"], app["version"]), app["sha256"]) != app["sha256"]:
+                raise BadList(f"{app['id']}: a new file under the old version")
         if raw == old and sig == old_sig:
             return 0, f"The app list has not changed ({len(apps)} apps)."
         for app in apps:
