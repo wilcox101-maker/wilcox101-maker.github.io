@@ -39,7 +39,8 @@ into the repo, and the same sync Action keeps it current. A page whose data can'
 | `/lafvin/`, `/lafvin/submit/` | The app store for people, and how to submit an app. No scripts, strict content security policy | `tools/store.py`, from the checked list |
 
 **The app list is treated as hostile.** `tools/store_list.py` (the same file as in the LAFVIN repo's `tools/lafvin/`; change both)
-refuses the whole list if anything in it is not expressly allowed, and `store.py` then compares every app's file with it. A refused
+refuses the whole list if anything in it is not expressly allowed. Once `tools/store-keys/` has the owner's public keys, the list must
+also be signed (`tools/store_signature.py`, the same file there and here). `store.py` then compares every app's file with it. A refused
 list leaves the old one in place and turns the sync run red. Tests: `python3 tools/test_store.py`.
 
 **The Dock is gated twice.** It loads flasher code only when `DOCK_BENCH_PASSED = True` (set by PR after a full

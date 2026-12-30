@@ -7,9 +7,11 @@ two cases lafvin/apps.json stays as it was.
 
 Everything in the list is treated as hostile text. It must pass tools/store_list.py (the same file as in the LAFVIN repo:
 change both together), it is escaped when the page is written, and the pages allow no script at all (page(..., strict=True)),
-so text that got past both could still not run. Pictures are ours, by app id; the list can't name one.
+so text that got past both could still not run. Once tools/store-keys has the owner's two public keys (main.pem, spare.pem), the
+list must also carry the owner's signature, and its number may not go down; lafvin/apps.json.sig is copied with it. Pictures are ours, by app id; the list can't name one.
 """
 import hashlib
+import json
 import pathlib
 import sys
 import urllib.request
@@ -17,9 +19,11 @@ import urllib.request
 import pages
 from pages import GH, e, _size
 from store_list import LIST_MAX, SLOT, BadList, read_list
+from store_signature import SIG_MAX, Trouble, key_files, signature_ok
 
 REPO = GH + "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed"
 LIST_URL = "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/apps.json"
+KEYS = pathlib.Path(__file__).resolve().parent / "store-keys"
 PICTURES = {"desk-clock": "Six screens of Desk clock: the clock, alarm, timer, stopwatch, a ringing alarm and setting the time",
             "book-reader": "Six screens of Book reader: the shelf, a page, the menu, chapters, paper colours and Go to",
             "save-keeper": "Screens of Save keeper: the list, all backed up, one game's backups and putting one back"}
@@ -41,14 +45,30 @@ def _fetch(url, most):
     return data
 
 
-def sync(root, fetch=_fetch):
+def _number(raw):
+    try:
+        return json.loads(raw).get("number", 0)
+    except (ValueError, AttributeError):
+        return 0
+
+
+def sync(root, fetch=_fetch, keys=KEYS):
     """Returns the exit code and what to say"""
     target = pathlib.Path(root) / "lafvin/apps.json"
+    target_sig = target.with_name("apps.json.sig")
     old = target.read_bytes() if target.exists() else b""
+    old_sig = target_sig.read_bytes() if target_sig.exists() else None
+    sig = None
     try:
         raw = fetch(LIST_URL, LIST_MAX)
+        if keys.exists():  # before anything in the list is looked at
+            sig = fetch(LIST_URL + ".sig", SIG_MAX)
+            if not signature_ok(raw, sig, key_files(str(keys))):
+                raise BadList("the signature does not fit the list")
         apps = read_list(raw, official=True)
-        if raw == old:
+        if _number(raw) < _number(old):
+            raise BadList("its number is lower than that of the list here")
+        if raw == old and sig == old_sig:
             return 0, f"The app list has not changed ({len(apps)} apps)."
         for app in apps:
             data = fetch(app["download"], SLOT)
@@ -56,10 +76,12 @@ def sync(root, fetch=_fetch):
                 raise BadList(f"{app['id']}: the file at its address is not the one in the list")
     except pages.Missing as x:
         return 2, f"The app list could not be fetched, the old one stays. {x}"
-    except BadList as x:
+    except (BadList, Trouble) as x:
         return 3, f"The app list was REFUSED, the old one stays: {x}"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(raw)
+    if sig is not None:
+        target_sig.write_bytes(sig)
     return 0, f"New app list with {len(apps)} apps."
 
 

@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Tests for the LAFVIN app store: the copy job must refuse bad lists, and the page must show any text as plain text.
 The rules themselves have their own test in the LAFVIN repo (tools/tests/test_store_list.py)."""
+import base64
 import hashlib
 import json
 import pathlib
+import subprocess
 import sys
 import tempfile
 from html.parser import HTMLParser
@@ -12,6 +14,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import pages  # noqa: E402
 import store  # noqa: E402
 from store_list import KIT, OFFICIAL_DOWNLOAD  # noqa: E402
+from store_signature import CONTEXT, NAMES  # noqa: E402
 
 failures = 0
 APP = b"app" * 3000
@@ -25,18 +28,20 @@ def check(ok, what):
     failures += not ok
 
 
-def run_sync(raw, app=APP):
-    """Exit code, message, and whether the old list is still there"""
+def run_sync(raw, app=APP, sig=None, keys=pathlib.Path("/nowhere"), old=b"old"):
+    """Exit code, message, and what the site has afterwards"""
     def fetch(url, most):
-        answer = raw if url == store.LIST_URL else app
+        answer = {store.LIST_URL: raw, store.LIST_URL + ".sig": sig}.get(url, app)
         if answer is None:
             raise pages.Missing(url)
         return answer
     with tempfile.TemporaryDirectory() as root:
         target = pathlib.Path(root) / "lafvin/apps.json"
         target.parent.mkdir()
-        target.write_bytes(b"old")
-        code, message = store.sync(root, fetch)
+        target.write_bytes(old)
+        code, message = store.sync(root, fetch, keys)
+        copied = target.with_name("apps.json.sig")
+        check(copied.exists() == (code == 0 and sig is not None), "the signature is there only beside its list")
         return code, message, target.read_bytes()
 
 
@@ -54,6 +59,35 @@ for field, value in (("name", "<script>alert(1)</script>"), ("source", "javascri
                      ("name", "x\n::error::y")):
     code, message, left = run_sync(listed({**ENTRY, field: value}))
     check((code, left) == (3, b"old") and "\n" not in message, "refused: %s = %r" % (field, value))
+
+
+# The signature, with keys made for this run
+with tempfile.TemporaryDirectory() as work:
+    work = pathlib.Path(work)
+    keys = work / "keys"
+    keys.mkdir()
+    for name in NAMES + ("stranger",):
+        secret = str(work / name)
+        subprocess.run(["openssl", "genpkey", "-algorithm", "EC", "-pkeyopt", "ec_paramgen_curve:P-256", "-out", secret], check=True, capture_output=True)
+        if name in NAMES:
+            subprocess.run(["openssl", "pkey", "-in", secret, "-pubout", "-out", str(keys / (name + ".pem"))], check=True)
+
+    def signed(raw, name):
+        done = subprocess.run(["openssl", "dgst", "-sha256", "-sign", str(work / name)], input=CONTEXT + raw, capture_output=True, check=True)
+        return base64.b64encode(done.stdout) + b"\n"
+
+    def numbered(number):
+        return json.dumps({"format": 1, "kit": KIT, "number": number, "apps": [ENTRY]}).encode()
+
+    seven = numbered(7)
+    for name in NAMES:
+        check(run_sync(seven, sig=signed(seven, name), keys=keys)[::2] == (0, seven), "signed with the %s key: copied" % name)
+    check(run_sync(seven, sig=signed(seven, "stranger"), keys=keys)[::2] == (3, b"old"), "signed by a stranger: refused")
+    check(run_sync(seven.replace(b"A test", b"A tost"), sig=signed(seven, "main"), keys=keys)[::2] == (3, b"old"), "changed after signing: refused")
+    check(run_sync(seven, keys=keys)[::2] == (2, b"old"), "no signature: the old list stays")
+    check(run_sync(seven, sig=signed(seven, "main"), keys=keys, old=numbered(8))[::2] == (3, numbered(8)), "an older list played back: refused")
+    (keys / "spare.pem").unlink()
+    check(run_sync(seven, sig=signed(seven, "main"), keys=keys)[::2] == (3, b"old"), "a public key is missing: refused, not let through")
 
 
 class Reader(HTMLParser):
