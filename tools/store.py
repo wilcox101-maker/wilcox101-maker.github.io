@@ -26,7 +26,9 @@ LIST_URL = "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Re
 KEYS = pathlib.Path(__file__).resolve().parent / "store-keys"
 PICTURES = {"desk-clock": "Six screens of Desk clock: the clock, alarm, timer, stopwatch, a ringing alarm and setting the time",
             "book-reader": "Six screens of Book reader: the shelf, a page, the menu, chapters, paper colours and Go to",
-            "save-keeper": "Screens of Save keeper: the list, all backed up, one game's backups and putting one back"}
+            "save-keeper": "Screens of Save keeper: the list, all backed up, one game's backups and putting one back",
+            "markdown": "Six screens of Markdown notes: a note with to-do boxes, lists and quotes, typing with the letter keys, "
+                        "typing with groups of letters, the format keys and another colour"}
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
