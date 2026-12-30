@@ -28,6 +28,11 @@
 <li>Which files on the card it reads and writes, and which servers it talks to.</li>
 <li>How you tried it. "Not on a kit yet" is fine; the list will say so.</li>
 </ul>
+<p>The last four go in a <code>README.md</code> beside the source. A screenshot is welcome but not needed; we make the picture for this site.</p>
+<h2>What you can use</h2>
+<ul>
+<li>The letters, lists and safe saving that our own apps share, and the tools that run an app on a PC. The guide shows how.</li>
+</ul>
 <h2>What we don't take</h2>
 <ul>
 <li>Built files. We list only what we built from source we read.</li>
@@ -43,8 +48,11 @@ listed, not that it does no harm. Reading the source is the part that protects p
 <li>ESP-IDF v5.3.2, ESP32-S3, one flash slot of 1,920 KB. Built with <code>extras/kit</code>, which hands the next start back to the launcher
 before anything else runs; the kit installs nothing without it.</li>
 <li>The folder is <code>extras/&lt;id&gt;/</code>. The id has at most 15 characters: a-z, 0-9 and -.</li>
+<li>Limits: name 31 characters, description 170, version 15, licence line 63. About 36 KB of fast memory and an 8 KB stack; large
+pieces go in the 8 MB of PSRAM.</li>
 <li>Please leave <code>store/</code> alone. We write the list and add the built file.</li>
-<li>Checks on a pull request run with a read-only token and no secrets.</li>
+<li>GitHub builds every app that a pull request adds or changes and checks it as the kit does, with a read-only token and no secrets.
+A green check means it is complete and builds, not that it is accepted.</li>
 </ul></details>
 <p><a href="/lafvin/">Back to the apps</a></p></main>
 <footer class="foot"><div class="wrap"><div class="links"><a href="/log/feed.xml">RSS</a><a href="/contact/">Contact</a>
