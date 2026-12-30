@@ -104,8 +104,11 @@ def read_list(raw, official=False):
         raise
     except (ValueError, RecursionError) as e:
         raise BadList("not JSON (%s)" % type(e).__name__)
-    if not isinstance(data, dict) or set(data) != {"format", "kit", "apps"}:
-        raise BadList("a list has format, kit and apps, and nothing else")
+    if not isinstance(data, dict) or set(data) - {"number"} != {"format", "kit", "apps"}:
+        raise BadList("a list has format, kit, apps and perhaps a number, and nothing else")
+    # Goes up with every signed list, so that a kit can refuse an old one that is played back to it
+    if "number" in data and (type(data["number"]) is not int or not 1 <= data["number"] <= 0x7FFFFFFF):
+        raise BadList("the number is not allowed")
     if type(data["format"]) is not int or data["format"] != 1 or data["kit"] != KIT or not isinstance(data["apps"], list):
         raise BadList("not a list for this kit")
     if len(data["apps"]) > APPS_MAX:
