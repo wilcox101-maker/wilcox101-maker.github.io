@@ -3,6 +3,39 @@
   "kit": "lafvin-retro-game",
   "apps": [
     {
+      "id": "desk-clock",
+      "name": "Desk clock",
+      "version": "1.0",
+      "about": "A large clock with alarm, timer and stopwatch. The alarm rings only while the app is open. Not tried on a real kit yet.",
+      "licence": "MIT, fonts OFL 1.1",
+      "source": "https://github.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/tree/main/extras/desk-clock",
+      "download": "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/desk-clock-1.0.bin",
+      "size": 509232,
+      "sha256": "575f66365f3bcf225d3a0bdaac4fd9d7f7d848a485e8888866ba09b1b0e06128"
+    },
+    {
+      "id": "book-reader",
+      "name": "Book reader",
+      "version": "1.0",
+      "about": "Reads EPUB and text files from the folder books on the card, and opens each where you left it. Not tried on a real kit yet.",
+      "licence": "MIT, fonts OFL 1.1",
+      "source": "https://github.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/tree/main/extras/book-reader",
+      "download": "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/book-reader-1.0.bin",
+      "size": 914080,
+      "sha256": "8c9277cec96bb2106288024276066641aa944022e7e53d12544bb950ab490365"
+    },
+    {
+      "id": "save-keeper",
+      "name": "Save keeper",
+      "version": "1.0",
+      "about": "Backs up your game saves on the card, checks every copy, and puts an old one back. Not tried on a real kit yet.",
+      "licence": "MIT, fonts OFL 1.1",
+      "source": "https://github.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/tree/main/extras/save-keeper",
+      "download": "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/save-keeper-1.0.bin",
+      "size": 483088,
+      "sha256": "839fa57bee64e8588376f2891fe432e74d770bbff002b0b50dd290085913d037"
+    },
+    {
       "id": "kit-test",
       "name": "Kit test",
       "version": "1.0",
