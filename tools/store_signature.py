@@ -1,4 +1,4 @@
-"""The signature of the store list (docs/lafvin/signing.md): checking only, no private key in here. MIT licence.
+"""The signatures of the store list and of firmware images (docs/lafvin/signing.md): checking only, no private key in here. MIT licence.
 
 The same file is in wilcox101-maker.github.io/tools; change both together. Needs OpenSSL, on Windows the one in Git for Windows.
 """
@@ -10,8 +10,9 @@ import subprocess
 import tempfile
 
 NAMES = ("main", "spare")
-# In front of the list when it is signed, so that a signature made for anything else can't be passed off as one for a list
+# In front of what is signed, so that a signature for one kind of thing can't be passed off as one for another
 CONTEXT = b"lafvin-retro-game app list 1\n"
+IMAGE_CONTEXT = b"lafvin-retro-game firmware 1\n"
 SIG_MAX = 128
 
 
@@ -47,19 +48,13 @@ def public_der(pem_path):
     return der
 
 
-def signature_ok(raw, sig_text, pem_paths):
-    """True if one of the public keys made this signature for exactly these bytes"""
-    try:
-        if len(sig_text) > SIG_MAX:
-            return False
-        signature = base64.b64decode(sig_text.strip(), validate=True)
-    except (ValueError, binascii.Error):
-        return False
+def der_ok(context, data, signature, pem_paths):
+    """True if one of the public keys made this signature (DER) for exactly these bytes"""
     with tempfile.TemporaryDirectory() as folder:
         sig, message = os.path.join(folder, "sig"), os.path.join(folder, "message")
-        for path, data in ((sig, signature), (message, CONTEXT + raw)):
+        for path, parts in ((sig, [signature]), (message, [context, data])):
             with open(path, "wb") as f:
-                f.write(data)
+                f.writelines(parts)
         for pem in pem_paths:
             public_der(pem)
             done = subprocess.run([openssl(), "dgst", "-sha256", "-verify", pem, "-signature", sig, message],
@@ -67,6 +62,17 @@ def signature_ok(raw, sig_text, pem_paths):
             if done.returncode == 0:
                 return True
     return False
+
+
+def signature_ok(raw, sig_text, pem_paths):
+    """The same for a list and the text in its .sig file"""
+    try:
+        if len(sig_text) > SIG_MAX:
+            return False
+        signature = base64.b64decode(sig_text.strip(), validate=True)
+    except (ValueError, binascii.Error):
+        return False
+    return der_ok(CONTEXT, raw, signature, pem_paths)
 
 
 def key_files(folder):
