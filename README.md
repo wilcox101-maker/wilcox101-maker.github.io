@@ -36,6 +36,7 @@ into the repo, and the same sync Action keeps it current. A page whose data can'
 | `/serial/` | Web Serial monitor (Chrome/Edge desktop), all local | `serial/serial.js` written by `resources.py` |
 | `/rigs/` | 3D-print, schematic/PCB and wiring files that exist in the public repos, with licence + SHA-256 | GitHub git trees API, hourly |
 | `/lafvin/apps.json` | List of extra apps that LAFVIN kits read: **the address must not change** | `store/apps.json` in the LAFVIN repo, checked and copied hourly by `tools/store.py` |
+| `/lafvin/stations.m3u` | Radio stations that LAFVIN kits offer under Find stations: **the address must not change** | `store/stations.m3u` in the LAFVIN repo, checked and copied hourly by `tools/stations.py` |
 | `/lafvin/`, `/lafvin/submit/` | The app store for people, and how to submit an app. No scripts, strict content security policy | `tools/store.py`, from the checked list |
 
 **The app list is treated as hostile.** `tools/store_list.py` (the same file as in the LAFVIN repo's `tools/lafvin/`; change both)

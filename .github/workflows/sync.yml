@@ -33,6 +33,11 @@ jobs:
         run: |
           code=0; python3 tools/store.py sync . || code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
+      - name: Check and copy the LAFVIN kit's radio stations
+        id: stations                       # lafvin/stations.m3u, with the same exit codes
+        run: |
+          code=0; python3 tools/stations.py sync . || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
       - name: Build from each project's bench.json and releases
         env:
           GITHUB_TOKEN: ${{ github.token }}   # read-only API calls (releases, tags); avoids the anonymous rate limit
@@ -63,4 +68,9 @@ jobs:
         if: steps.store.outputs.code != '0' && steps.store.outputs.code != '2'
         run: |
           echo "::error::The LAFVIN app list was refused, see the first step. The site still has the last good one."
+          exit 1
+      - name: Say so if the station list was refused
+        if: always() && steps.stations.outputs.code == '3'
+        run: |
+          echo "::error::The LAFVIN station list was refused, see the second step. The site still has the last good one."
           exit 1
