@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "kit": "lafvin-retro-game",
+  "apps": [
+    {
+      "id": "kit-test",
+      "name": "Kit test",
+      "version": "1.0",
+      "about": "Shows the buttons, the screen's colours, the card and a tone. A check for the kit. Not tried on a real kit yet.",
+      "licence": "MIT",
+      "source": "https://github.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/tree/main/extras/kit-test",
+      "download": "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/kit-test-1.0.bin",
+      "size": 361904,
+      "sha256": "af8733d451fee5f6d2b0b2fea0d743a656041de1f68ee0f796b308fcf77236c5"
+    }
+  ]
+}
