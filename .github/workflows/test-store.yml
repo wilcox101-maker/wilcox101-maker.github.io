@@ -3,7 +3,7 @@ name: Test the app store
 
 on:
   pull_request:
-    paths: ["tools/store.py", "tools/store_list.py", "tools/store_signature.py", "tools/store-keys/**", "tools/test_store.py", "tools/pages.py", "lafvin/**", ".github/workflows/*.yml"]
+    paths: ["tools/store.py", "tools/store_list.py", "tools/store_signature.py", "tools/store-keys/**", "tools/test_store.py", "tools/stations.py", "tools/station_list.py", "tools/test_stations.py", "tools/pages.py", "lafvin/**", ".github/workflows/*.yml"]
   workflow_dispatch:
 
 permissions:
@@ -18,3 +18,4 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 tools/test_store.py
+      - run: python3 tools/test_stations.py

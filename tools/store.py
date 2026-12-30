@@ -125,7 +125,8 @@ anywhere but this project's own repository.</li>
 app of a new list and compares size and SHA-256.</li>
 <li>The kit compares size, SHA-256, chip, app id and the mark of our start code, both after the download and at every start.</li>
 <li>This page has no scripts, and its content security policy forbids them. It is written from the checked list once an hour.</li>
-<li>The list has no signature of its own yet. It is as trustworthy as this site and the GitHub account behind it.</li>
+<li>We sign the list on our own computer, and the key never goes online. This site refuses a list without
+<a href="/lafvin/apps.json.sig">that signature</a>, or one older than the last. The kit's firmware does not check the signature yet.</li>
 </ul><p>The full description is in the <a href="{REPO}/blob/main/docs/lafvin/apps.md">apps guide</a>.</p></details>
 <h2>Made one yourself?</h2>
 <p>Send us its source code and we'll look at it.</p><p><a class="btn" href="/lafvin/submit/">Submit an app</a></p>"""
