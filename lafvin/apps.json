@@ -1,51 +1,51 @@
 {
   "format": 1,
   "kit": "lafvin-retro-game",
-  "number": 3,
+  "number": 4,
   "apps": [
     {
       "id": "desk-clock",
       "name": "Desk clock",
-      "version": "1.2",
+      "version": "1.3",
       "about": "A large clock with three faces, alarm, timer and stopwatch. The alarm rings only while the app is open.",
       "licence": "MIT, fonts OFL 1.1",
       "source": "https://github.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/tree/main/extras/desk-clock",
-      "download": "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/desk-clock-1.2.bin",
-      "size": 512944,
-      "sha256": "869bcf47e434afc4b1d05b1fe3edcd804396ecea1cc257c94c761aad64feaa84"
+      "download": "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/desk-clock-1.3.bin",
+      "size": 512752,
+      "sha256": "d27623305e2742b737d874c111524eeb10a5d1f5a8bb98e31fc5a6429899f4d9"
     },
     {
       "id": "book-reader",
       "name": "Book reader",
-      "version": "1.2",
+      "version": "1.3",
       "about": "Reads EPUB and text files from the folder books on the card, light or dark, and opens each where you left it.",
       "licence": "MIT, fonts OFL 1.1",
       "source": "https://github.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/tree/main/extras/book-reader",
-      "download": "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/book-reader-1.2.bin",
-      "size": 914880,
-      "sha256": "809173e24d5115821771d3cb1c823b98f2a2aaa2c89979ca6a1df544fc936658"
+      "download": "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/book-reader-1.3.bin",
+      "size": 914752,
+      "sha256": "bdb70cbcfc770b9a932916d9f374d73b6290cd20bc9e142ac470ba7cbe259bc9"
     },
     {
       "id": "save-keeper",
       "name": "Save keeper",
-      "version": "1.1",
+      "version": "1.2",
       "about": "Backs up your game saves on the card, checks every copy, and puts an old one back.",
       "licence": "MIT, fonts OFL 1.1",
       "source": "https://github.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/tree/main/extras/save-keeper",
-      "download": "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/save-keeper-1.1.bin",
-      "size": 483808,
-      "sha256": "91166a84bda78297d754a5658fc8d8e2767639ca96c7e6069c60cf2b3dcb0f93"
+      "download": "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/save-keeper-1.2.bin",
+      "size": 483680,
+      "sha256": "c2f3e8e7d0f6e7ee8d041eb9f225dfd34b733e11e54daa7f2215a8e12c22920a"
     },
     {
       "id": "markdown",
       "name": "Markdown notes",
-      "version": "1.2",
+      "version": "1.3",
       "about": "Reads and writes Markdown notes in the folder notes on the card, with to-do boxes you can tick. Two ways to type, and word suggestions.",
       "licence": "MIT, fonts OFL 1.1",
       "source": "https://github.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/tree/main/extras/markdown",
-      "download": "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/markdown-1.2.bin",
-      "size": 1042656,
-      "sha256": "7f84d26e10a59c201562c97a84cb4608b754066b4aa9aaa2e6ccb4c51b4c01cb"
+      "download": "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/markdown-1.3.bin",
+      "size": 1042528,
+      "sha256": "21569adfa0af5d2a6ac03f336514b3b673418d7970cbf10b6ed966df87a3fbd4"
     },
     {
       "id": "kit-test",
