@@ -65,6 +65,9 @@ DOWNLOADS = [
     dict(repo="poseidon_adv", name="Poseidon ADV", mode="release", accent="#2FD4C4",
          note="Files and SHA-256 checksums from the newest GitHub release that has files attached. "
               "Flash offsets are in that release's notes."),
+    dict(repo="Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed", name="Retro-Go ReMaxxed", mode="release", accent="#FF28B4",
+         note="Firmware for the LAFVIN Retro Game Kit, a beta played on one kit. Save the stock firmware first; the release's notes "
+              "say how to install it over USB or from the card. Free of charge only: it may not be sold."),
     dict(repo="Cardputer-ADV-CardUI", name="CardUI Launcher", mode="repofile", accent="#4C8DFF",
          path="firmware/CardUI-Launcher-v2.4-cardputer.bin",
          note="A merged full image for the M5Stack Cardputer ADV, flashed at 0x0. It was built before the "
@@ -230,8 +233,9 @@ def start_page():
          [("How to flash", GH + "Cardputer-ADV-CardUI#flashing"), ("Build from source", GH + "Cardputer-ADV-CardUI#building")]),
         ("ADV Max", "#FF9F1C", "Nothing yet: it is at the design stage and has not been built. The planned starting kit costs about $33; every part is on its build page.",
          [("Build page", "https://benchtestlab.dev/adv-max/"), ("Source", GH + "ESP32-S3-ADV-Max")]),
-        ("LAFVIN Maxxed", "#FF28B4", "A LAFVIN Retro Game Kit (ESP32-S3 N16R8), and a PC with ESP-IDF 5.3 to build the image. There is no download yet.",
-         [("Project page", "https://benchtestlab.dev/lafvin/"), ("Apps", "/lafvin/"), ("Build it", GH + "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed#build"),
+        ("Retro-Go ReMaxxed", "#FF28B4", "A LAFVIN Retro Game Kit (ESP32-S3 N16R8), a memory card, and a PC with a USB cable for the first install. It is a beta: save the stock firmware first.",
+         [("Project page", "https://benchtestlab.dev/lafvin/"), ("Download v1.0.20 beta", GH + "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/releases/tag/v1.0.20-beta"),
+          ("How to flash", GH + "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/blob/main/components/retro-go/targets/lafvin-retro-game/docs/README.md#build-and-flash"), ("Apps", "/lafvin/"),
           ("Report a bug", GH + "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/issues")]),
     ]
     cards = "".join(

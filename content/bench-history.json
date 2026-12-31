@@ -9,7 +9,7 @@
      "none": "No dated bench runs recorded. The README's Tested platforms table lists Windows checks by version and one item verified on a real truck (TPMS DIDs 2813-2816)."},
     {"repo": "Cardputer-ADV-CardUI", "name": "CardUI Launcher", "none": "No bench results recorded yet."},
     {"repo": "ESP32-S3-ADV-Max", "name": "ADV Max", "none": "Design stage. Nothing has been built or bench-tested yet."},
-    {"repo": "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed", "name": "LAFVIN Maxxed"}
+    {"repo": "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed", "name": "Retro-Go ReMaxxed"}
   ],
   "runs": [
     {"repo": "poseidon_adv", "date": "2026-11-04", "label": "v0.9.1 release checks (POS-AUDIT-120, 121)", "pass": 2, "fail": 0, "fix": 0,
@@ -37,6 +37,8 @@
     {"repo": "KITT-LED-Strip-Car-Mod", "date": "2026-10-15", "label": "Proof of concept", "pass": 3, "fail": 0, "fix": 0,
      "summary": "Strip and driver lit, sweep firmware, web UI from a phone: 3 of 7 checks; the other 4 are still planned.", "source": "docs/bench/2026-10-15.md"},
     {"repo": "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed", "date": "2026-12-29", "label": "First day on the kit", "pass": null, "fail": null, "fix": 0,
-     "summary": "Game Boy Advance, Pac-Man, Space Cadet pinball, Neon grid and its screen saver, Shut down, covers, the status light and card updates work. The card did not answer in SD 1-bit mode.", "source": "README.md"}
+     "summary": "Game Boy Advance, Pac-Man, Space Cadet pinball, Neon grid and its screen saver, Shut down, covers, the status light and card updates work. The card did not answer in SD 1-bit mode.", "source": "README.md"},
+    {"repo": "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed", "date": "2026-12-31", "label": "v1.0.20 beta, first public download", "pass": null, "fail": null, "fix": 1,
+     "summary": "Installs from the card and over Wi-Fi. Super Mario World, Zelda, Contra III and Gradius III run at full speed with short dips on the new SNES emulator. Fixed: the card works in SD 1-bit mode at 20 MHz once its power has been cut.", "source": "README.md"}
   ]
 }
