@@ -1,62 +1,62 @@
 {
   "format": 1,
   "kit": "lafvin-retro-game",
-  "number": 2,
+  "number": 3,
   "apps": [
     {
       "id": "desk-clock",
       "name": "Desk clock",
-      "version": "1.1",
+      "version": "1.2",
       "about": "A large clock with three faces, alarm, timer and stopwatch. The alarm rings only while the app is open.",
       "licence": "MIT, fonts OFL 1.1",
       "source": "https://github.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/tree/main/extras/desk-clock",
-      "download": "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/desk-clock-1.1.bin",
-      "size": 511776,
-      "sha256": "75f749186da95807407a62c64857f747f9f38f77cdbdc346e044af3a372d60db"
+      "download": "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/desk-clock-1.2.bin",
+      "size": 512944,
+      "sha256": "869bcf47e434afc4b1d05b1fe3edcd804396ecea1cc257c94c761aad64feaa84"
     },
     {
       "id": "book-reader",
       "name": "Book reader",
-      "version": "1.1",
+      "version": "1.2",
       "about": "Reads EPUB and text files from the folder books on the card, light or dark, and opens each where you left it.",
       "licence": "MIT, fonts OFL 1.1",
       "source": "https://github.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/tree/main/extras/book-reader",
-      "download": "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/book-reader-1.1.bin",
-      "size": 914080,
-      "sha256": "fcb0d4f495327aab19ee60f8e4400c968aea85a112053eb93d83fec238c33d53"
+      "download": "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/book-reader-1.2.bin",
+      "size": 914880,
+      "sha256": "809173e24d5115821771d3cb1c823b98f2a2aaa2c89979ca6a1df544fc936658"
     },
     {
       "id": "save-keeper",
       "name": "Save keeper",
-      "version": "1.0",
+      "version": "1.1",
       "about": "Backs up your game saves on the card, checks every copy, and puts an old one back.",
       "licence": "MIT, fonts OFL 1.1",
       "source": "https://github.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/tree/main/extras/save-keeper",
-      "download": "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/save-keeper-1.0.bin",
-      "size": 483088,
-      "sha256": "839fa57bee64e8588376f2891fe432e74d770bbff002b0b50dd290085913d037"
+      "download": "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/save-keeper-1.1.bin",
+      "size": 483808,
+      "sha256": "91166a84bda78297d754a5658fc8d8e2767639ca96c7e6069c60cf2b3dcb0f93"
     },
     {
       "id": "markdown",
       "name": "Markdown notes",
-      "version": "1.1",
+      "version": "1.2",
       "about": "Reads and writes Markdown notes in the folder notes on the card, with to-do boxes you can tick. Two ways to type, and word suggestions.",
       "licence": "MIT, fonts OFL 1.1",
       "source": "https://github.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/tree/main/extras/markdown",
-      "download": "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/markdown-1.1.bin",
-      "size": 1041792,
-      "sha256": "01a04c162afcb5d223beb5a6b345a547bc88d22e98885ac8466199760acbed07"
+      "download": "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/markdown-1.2.bin",
+      "size": 1042656,
+      "sha256": "7f84d26e10a59c201562c97a84cb4608b754066b4aa9aaa2e6ccb4c51b4c01cb"
     },
     {
       "id": "kit-test",
       "name": "Kit test",
-      "version": "1.1",
-      "about": "Checks the kit: buttons, screen, sound, card, memory, chip, Wi-Fi and light. Not tried on a real kit yet.",
+      "version": "1.2",
+      "about": "Checks the kit: buttons, screen, sound, card, memory, chip, Wi-Fi and light.",
       "licence": "MIT",
       "source": "https://github.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/tree/main/extras/kit-test",
-      "download": "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/kit-test-1.1.bin",
-      "size": 711936,
-      "sha256": "1964bf9f7196ef81451e986a5cd5a89e2c9a1282cd1bd3ead7f20687b2420c38"
+      "download": "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/kit-test-1.2.bin",
+      "size": 712048,
+      "sha256": "d2c4c3de4d45a4aafe32d9f9f662a03a3314a0f7deb57548c21513502f4c23d7"
     }
   ]
 }
