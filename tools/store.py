@@ -25,11 +25,11 @@ REPO = GH + "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed"
 RELEASE = REPO + "/releases/tag/v1.0.21-beta"
 LIST_URL = "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/apps.json"
 KEYS = pathlib.Path(__file__).resolve().parent / "store-keys"
-PICTURES = {"desk-clock": "Six screens of Desk clock: the clock, alarm, timer, stopwatch, a ringing alarm and setting the time",
-            "book-reader": "Six screens of Book reader: the shelf, a page, the menu, chapters, paper colours and Go to",
+PICTURES = {"desk-clock": "Six screens of Desk clock: three clock faces, the alarm, the timer and the stopwatch",
+            "book-reader": "Six screens of Book reader: the shelf, a page, the menu, chapters, and a page and the menu in paper colours",
             "save-keeper": "Screens of Save keeper: the list, all backed up, one game's backups and putting one back",
-            "markdown": "Six screens of Markdown notes: a note with to-do boxes, lists and quotes, typing with the letter keys, "
-                        "typing with groups of letters, the format keys and another colour"}
+            "markdown": "Six screens of Markdown notes: a note with to-do boxes, a table, the same note in another look, "
+                        "typing with groups of letters, the format keys and the letter keys"}
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
