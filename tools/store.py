@@ -22,7 +22,7 @@ from store_list import LIST_MAX, SLOT, BadList, read_list
 from store_signature import SIG_MAX, Trouble, key_files, signature_ok
 
 REPO = GH + "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed"
-RELEASE = REPO + "/releases/tag/v1.0.20-beta"
+RELEASE = REPO + "/releases/tag/v1.0.21-beta"
 LIST_URL = "https://raw.githubusercontent.com/wilcox101-maker/Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/main/store/apps.json"
 KEYS = pathlib.Path(__file__).resolve().parent / "store-keys"
 PICTURES = {"desk-clock": "Six screens of Desk clock: the clock, alarm, timer, stopwatch, a ringing alarm and setting the time",
@@ -120,7 +120,7 @@ def store_page(apps):
 <p class="muted">The pictures were drawn on a PC by the apps' own code; they are not photos of a kit.</p>
 <h2>Put one on your kit</h2>
 <ol>
-<li>Your kit needs our firmware: <a href="{RELEASE}">download ReMaxxed v1.0.20 beta</a>. Its page says how to install it.</li>
+<li>Your kit needs our firmware: <a href="{RELEASE}">download ReMaxxed v1.0.21 beta</a>. Its page says how to install it.</li>
 <li>On the kit, switch on Wi-Fi under <b>Options &gt; Wi-Fi</b>.</li>
 <li>Open <b>Apps</b> in the launcher and choose <b>[Refresh the list]</b>.</li>
 <li>Choose an app, then <b>Install</b>. You need no PC, and nothing from this page.</li>
@@ -140,7 +140,7 @@ app of a new list and compares size and SHA-256.</li>
 <li>The kit compares size, SHA-256, chip, app id and the mark of our start code, both after the download and at every start.</li>
 <li>This page has no scripts, and its content security policy forbids them. It is written from the checked list once an hour.</li>
 <li>We sign the list on our own computer, and the key never goes online. This site refuses a list without
-<a href="/lafvin/apps.json.sig">that signature</a>, or one older than the last. ReMaxxed v1.0.20 checks the signature on the kit too.</li>
+<a href="/lafvin/apps.json.sig">that signature</a>, or one older than the last. ReMaxxed checks the signature on the kit too, since v1.0.20.</li>
 </ul><p>The full description is in the <a href="{REPO}/blob/main/docs/lafvin/apps.md">apps guide</a>.</p></details>
 <h2>Made one yourself?</h2>
 <p>Send us its source code and we'll look at it.</p><p><a class="btn" href="/lafvin/submit/">Submit an app</a></p>"""
