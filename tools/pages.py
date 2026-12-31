@@ -234,8 +234,8 @@ def start_page():
         ("ADV Max", "#FF9F1C", "Nothing yet: it is at the design stage and has not been built. The planned starting kit costs about $33; every part is on its build page.",
          [("Build page", "https://benchtestlab.dev/adv-max/"), ("Source", GH + "ESP32-S3-ADV-Max")]),
         ("Retro-Go ReMaxxed", "#FF28B4", "A LAFVIN Retro Game Kit (ESP32-S3 N16R8), a memory card, and a PC with a USB cable for the first install. It is a beta: save the stock firmware first.",
-         [("Project page", "https://benchtestlab.dev/lafvin/"), ("Download v1.0.20 beta", GH + "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/releases/tag/v1.0.20-beta"),
-          ("How to flash", GH + "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/blob/main/components/retro-go/targets/lafvin-retro-game/docs/README.md#build-and-flash"), ("Apps", "/lafvin/"),
+         [("Project page", "https://benchtestlab.dev/lafvin/"), ("Download v1.0.21 beta", GH + "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/releases/tag/v1.0.21-beta"),
+          ("How to install", GH + "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed#install"), ("Apps", "/lafvin/"),
           ("Report a bug", GH + "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/issues")]),
     ]
     cards = "".join(

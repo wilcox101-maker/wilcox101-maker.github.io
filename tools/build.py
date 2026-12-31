@@ -71,11 +71,11 @@ PROJECTS = [
     dict(key="lafvin", repo="Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed", name="Retro-Go ReMaxxed", kind="Handheld firmware", accent="#FF28B4",
          tag="More games and better menus for a small kit.",
          what="Better firmware for the LAFVIN Retro Game Kit, an ESP32-S3 handheld. A Retro-Go fork that adds Game Boy Advance, "
-              "arcade boards, Quake, pinball, music, video, radio, extra apps and four menu looks. The first beta, v1.0.20, is out.",
-         status="Beta 1.0.20 runs on one LAFVIN kit: games, pinball, music, pictures, video, radio, extra apps, sleep, and updates "
+              "arcade boards, Quake, pinball, music, video, radio, extra apps and four menu looks. Beta v1.0.21 is out.",
+         status="Beta 1.0.21 runs on one LAFVIN kit: games, pinball, music, pictures, video, radio, extra apps, sleep, and updates "
                 "from the card and over Wi-Fi. No result yet: a real Bluetooth controller, USB gamepad mode and most arcade games.",
          bench="Beta on the kit", licence="GPL-2.0",
-         links=[("Project page", "https://benchtestlab.dev/lafvin/"), ("Download", GH + "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/releases/tag/v1.0.20-beta"), ("Apps", SITE + "lafvin/"), ("Source", GH + "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed")],
+         links=[("Project page", "https://benchtestlab.dev/lafvin/"), ("Download", GH + "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed/releases/tag/v1.0.21-beta"), ("Apps", SITE + "lafvin/"), ("Source", GH + "Lafvin-ESP32-S3-Retro-Game-Handheld-Maxxed")],
          alt="Retro-Go ReMaxxed menus: the Neon grid look beside the Side wheel and Terminal looks"),
 ]
 ALSO = [("Baremetal Lab", "Browser generator for a dual-NIC home-lab docker-compose.", SITE + "baremetal-lab/")]
